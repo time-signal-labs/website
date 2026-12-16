@@ -1,0 +1,19 @@
+<div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+
+    <div class="nav-links-group">
+      <a href="{{ pathto(root_doc) }}" class="nav-link nav-brand">
+        <img src="{{ pathto('_static/logo.svg', 1) }}" alt="" width="24" height="24" class="nav-logo">
+        <span class="nav-name">Time Signal Labs</span>
+      </a>
+      <a href="{{ pathto('algorithms') }}" class="nav-link">Algorithms</a>
+      <a href="{{ pathto('blog') }}" class="nav-link">Blog</a>
+    </div>
+
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden">
+      {%- include "components/theme-switch.html" -%}
+    </div>
+
+  </div>
+</div>

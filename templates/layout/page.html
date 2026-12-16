@@ -1,0 +1,15 @@
+{#- Plain content page (Algorithms, Blog): the same markup as the About page
+    on flaviagiammarino.com. Select it with ":layout: page". -#}
+{%- extends "base.html" -%}
+
+{% block body %}
+<div class="sy-page sy-container flex mx-auto">
+    <main class="sy-main page-main w-full max-sm:max-w-full print:pt-6">
+        <div class="min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+            <article class="yue page" role="main">
+                {{ body }}
+            </article>
+        </div>
+    </main>
+</div>
+{% endblock body %}

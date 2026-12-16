@@ -1,0 +1,384 @@
+/* Header, as on flaviagiammarino.com: the logo and company name, then the
+   page links, with the light/dark switch on the right. The markup is in
+   templates/partials/site-head.html. */
+.sy-head-extra {
+    display: none !important;
+}
+
+.sy-head-inner {
+    padding: 0 !important;
+    justify-content: space-between;
+}
+
+/* The name is larger than the links, so line them up on the text baseline
+   rather than by their centers */
+.nav-links-group {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.nav-name {
+    align-self: baseline;
+}
+
+.nav-link {
+    font-size: 14px;
+    font-weight: 400;
+    padding: 0.35rem 0.75rem;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    color: var(--gray-11);
+}
+
+/* Logo and name linking to the home page */
+.nav-brand {
+    font-size: 16px;
+    font-weight: 500;
+    gap: 0.5rem;
+    color: inherit;
+}
+
+.nav-logo {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+
+/* Small phones: tighten the navbar so the name and links fit on one line */
+@media (max-width: 400px) {
+    .nav-links-group {
+        gap: 0;
+    }
+
+    .nav-link {
+        padding: 0.35rem 0.5rem;
+    }
+}
+
+/* Light/dark switch: a moon in light mode and a sun in dark mode. */
+.theme-icon-sun, .theme-icon-moon {
+    display: none;
+}
+
+html.light .theme-icon-moon {
+    display: block;
+    cursor: pointer;
+}
+
+html.dark .theme-icon-sun {
+    display: block;
+    cursor: pointer;
+}
+
+#sun-icon:hover, #moon-icon:hover {
+    color: var(--accent-a11);
+}
+
+/* Keep the footer at the bottom of the window without forcing a scrollbar:
+   the page fills the window height and the main body takes whatever is left
+   between the header and the footer (Shibuya gives it a fixed 700px minimum). */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+body > .sy-container.body,
+body > .sy-page {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.sy-content {
+    min-height: 0 !important;
+}
+
+/* Content pages (Algorithms, Blog), as the About page on
+   flaviagiammarino.com: the same markup and widths as the text column of a
+   blog post, centered since there are no sidebars. The markup is in
+   templates/layout/page.html. */
+.page-main {
+    min-height: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Page headings: light, grey and small */
+.page h1 {
+    font-weight: 300 !important;
+    color: var(--gray-11) !important;
+    font-size: 1.35rem !important;
+    margin-top: 0;
+    margin-bottom: 2rem;
+}
+
+.page a.headerlink {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    .page h1 {
+        line-height: 1.3em !important;
+    }
+}
+
+/* Links turn purple on hover. */
+a:hover, .nav-link:hover {
+    color: var(--accent-a11);
+}
+
+/* Footer: less space above and below the text than the theme's 1.5rem and
+   1rem, and lighter text */
+.sy-foot {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.sy-foot-copyright {
+    color: var(--gray-11);
+}
+
+/* Home page: the heading and the AWS Marketplace link fill the first screen,
+   centred in the window below the navbar; the features and the code example
+   come into view when scrolling. The hero-top wrapper is added in conf.py. */
+.sy-container.body:has(section.hero) .sy-content {
+    padding-top: 0;
+    padding-bottom: 3rem;
+}
+
+.hero-top {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - var(--sy-s-navbar-height));
+    min-height: calc(100svh - var(--sy-s-navbar-height));
+    padding: 2rem 0;
+    box-sizing: border-box;
+}
+
+.yue section.hero {
+    text-align: center;
+}
+
+/* The selector has to outrank the landing layout's own heading size. */
+article.yue section.hero:first-of-type > .hero-top > h1 {
+    /* Scales with the window so the heading always fits on two lines. */
+    font-size: clamp(1.25rem, 6vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin: 0;
+    text-wrap: balance;
+}
+
+/* "Built for Amazon SageMaker" under the heading: light weight, in a grey
+   halfway between Radix gray 11 (the navbar links) and gray 10, so at its
+   larger size it reads as light as the navbar links */
+article.yue section.hero .hero-top > p.hero-sub {
+    margin: 1rem 0 0;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    font-weight: 300;
+    color: color-mix(in oklab, var(--gray-11), var(--gray-10));
+}
+
+/* AWS Marketplace link under the heading, as a button: outlined in the
+   border grey, turning purple on hover */
+article.yue section.hero .hero-top > p.hero-cta {
+    margin: 2rem 0 0;
+    font-size: 1rem;
+}
+
+article.yue section.hero .hero-top > p.hero-cta a {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid var(--gray-a6);
+    border-radius: 8px;
+    background: var(--sy-c-background);
+    color: var(--sy-c-text);
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+article.yue section.hero .hero-top > p.hero-cta a:hover {
+    color: var(--accent-a11);
+    border-color: var(--accent-a8);
+}
+
+/* Arrow at the bottom of the first screen, pointing to the content below. It
+   bobs gently, except for visitors who prefer reduced motion. */
+.hero-top {
+    position: relative;
+}
+
+article.yue .hero-top > a.hero-more {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    display: flex;
+    padding: 0.25rem;
+    color: var(--gray-10);
+    border-bottom: none;
+    text-decoration: none;
+    animation: hero-more-bob 2.4s ease-in-out infinite;
+}
+
+article.yue .hero-top > a.hero-more:hover {
+    color: var(--accent-a11);
+}
+
+@keyframes hero-more-bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    article.yue .hero-top > a.hero-more {
+        animation: none;
+    }
+}
+
+/* Leave room for the sticky navbar when the arrow scrolls to the content */
+#more {
+    scroll-margin-top: calc(var(--sy-s-navbar-height) + 1.5rem);
+}
+
+/* The content column takes the full width, so the features can spread out */
+.sy-container.body:has(section.hero) .sy-content {
+    width: 100%;
+}
+
+/* Features: a title and a paragraph each, stacked one under the other, left
+   aligned, on a plain panel. */
+.features {
+    display: grid;
+    /* minmax(0, 1fr): the code example scrolls inside its own box on narrow
+       screens instead of widening the page */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    /* The text column stays 48rem wide inside the padding */
+    max-width: calc(48rem + 5rem);
+    margin: 0 auto;
+    padding: 2.5rem;
+    box-sizing: border-box;
+    text-align: left;
+    /* Solid background so the background dots don't show behind the text and
+       the code, with the same border and shadow as the cards on
+       flaviagiammarino.com so the panel reads as deliberate */
+    background: var(--sy-c-background);
+    border: 1px solid var(--gray-a3);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--sy-c-border);
+}
+
+/* Phones: the panel reaches into the page margins, so the text and code keep
+   most of the screen width */
+@media (max-width: 640px) {
+    .features {
+        margin: 0 -1rem;
+        padding: 1.5rem 1rem;
+    }
+}
+
+.yue .features p {
+    margin: 0;
+}
+
+.yue .features .feature-title {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.yue .features .feature-text {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--gray-11);
+}
+
+
+/* Code example inside the first feature, under its paragraph */
+.feature .hero-code {
+    margin: 1rem 0 0;
+}
+
+.feature .hero-code pre {
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* Background of the home page only, in the style of the logo: a grid of small
+   grey dots (homepage-grid.svg) with a few coloured dots that grow and shrink
+   (homepage-signals.svg). Each image sits on its own fixed layer behind the
+   page, so dark mode can dim the grid without dimming the coloured dots. The
+   layers stay put while the page scrolls, also on iPhones, which ignore
+   background-attachment: fixed. The files are served from _static/, next to
+   this stylesheet. */
+body:has(section.hero) {
+    isolation: isolate;
+    background-color: #fff;
+}
+
+body:has(section.hero)::before,
+body:has(section.hero)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* Radial fade: the dots are nearly invisible in the middle, behind the
+       heading, and grow clearer towards the edges of the window. The fade
+       is a mask on the layers rather than part of the SVGs, because the SVGs
+       repeat and a fade inside them would repeat with them. */
+    --dots-fade: radial-gradient(
+        ellipse 75% 70% at 50% 48%,
+        rgb(0 0 0 / 0.03) 0%,
+        rgb(0 0 0 / 0.12) 22%,
+        rgb(0 0 0 / 0.7) 48%,
+        #000 70%
+    );
+    -webkit-mask-image: var(--dots-fade);
+    mask-image: var(--dots-fade);
+}
+
+/* Both images are tiled at their own size, from the same origin, so the
+   coloured dots sit exactly on grid points and the dots stay small on every
+   screen */
+body:has(section.hero)::before {
+    background: url("homepage-grid.svg") center top / 960px 960px repeat;
+}
+
+body:has(section.hero)::after {
+    background: url("homepage-signals.svg") center top / 960px 960px repeat;
+}
+
+/* Dark mode: keep the theme's dark background, and dim only the grey grid,
+   which would otherwise be bright against the dark background */
+html.dark body:has(section.hero) {
+    background-color: var(--sy-c-background);
+}
+
+html.dark body:has(section.hero)::before {
+    opacity: 0.3;
+}
+
+/* The logo colours are fairly dark: brighten the coloured dots a little so
+   they show against the dark background */
+html.dark body:has(section.hero)::after {
+    filter: brightness(1.4);
+}
+
+/* The landing layout pads the bottom of the article, and the hidden table of
+   contents keeps a bottom margin: both would push the heading above centre. */
+.sy-container.body:has(section.hero) article.yue {
+    padding-bottom: 0;
+}
+
+section.hero > .toctree-wrapper {
+    margin: 0;
+}
