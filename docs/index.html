@@ -69,10 +69,9 @@ data-aria-dark="Switch to auto color mode">
 <p class="hero-cta"><a class="reference external" href="https://aws.amazon.com/marketplace/seller-profile?id=seller-nkd47o2qbdvb2">Available on AWS Marketplace</a></p><a class="hero-more" href="#more" aria-label="Scroll to more information"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></div>
 <div class="features" id="more">
   <div class="feature">
-    <p class="feature-title">Training and inference</p>
-    <p class="feature-text">Each algorithm has two parts: training and inference. Training fits a model to your own time series. You start a training job in Amazon SageMaker and point it at your data in Amazon S3, the AWS storage service. When the job finishes, the trained model is saved to your S3 bucket.</p>
-    <p class="feature-text">Inference uses the trained model to make predictions, in one of two ways. A real-time endpoint is an API that your applications can call: you send it new data and it returns predictions, and it keeps running until you stop it. A batch transform job makes predictions for a whole dataset stored in S3, writes the results back to S3, and stops when it's done.</p>
-    <p class="feature-text">Both take a few lines of code with the SageMaker Python SDK. When you subscribe to an algorithm on AWS Marketplace, you get its ARN, the identifier you use to refer to it in the code:</p><div class="hero-code highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">sagemaker.algorithm</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlgorithmEstimator</span>
+    <p class="feature-title">Usage</p>
+    <p class="feature-text">When you subscribe to an algorithm on AWS Marketplace, you get its ARN, the identifier that refers to it in code. With the ARN you create an estimator using the SageMaker Python SDK, and train it on your data in Amazon S3, the AWS storage service. The trained model is saved to your S3 bucket.</p>
+    <p class="feature-text">After training has completed, there are two inference options. Batch inference makes predictions for a whole dataset stored in S3 and writes the results back to S3. Real-time inference deploys the model to an endpoint, an API that your applications can call to get predictions on new data.</p><div class="hero-code highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">sagemaker.algorithm</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlgorithmEstimator</span>
 </span><span data-line="2">
 </span><span data-line="3"><span class="n">estimator</span> <span class="o">=</span> <span class="n">AlgorithmEstimator</span><span class="p">(</span>
 </span><span data-line="4">    <span class="n">algorithm_arn</span><span class="o">=</span><span class="s2">&quot;&lt;algorithm-arn&gt;&quot;</span><span class="p">,</span>
@@ -84,18 +83,18 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="10"><span class="c1"># Training</span>
 </span><span data-line="11"><span class="n">estimator</span><span class="o">.</span><span class="n">fit</span><span class="p">({</span><span class="s2">&quot;training&quot;</span><span class="p">:</span> <span class="s2">&quot;s3://&lt;bucket&gt;/train/&quot;</span><span class="p">})</span>
 </span><span data-line="12">
-</span><span data-line="13"><span class="c1"># Inference: real-time endpoint</span>
-</span><span data-line="14"><span class="n">predictor</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">deploy</span><span class="p">(</span>
-</span><span data-line="15">    <span class="n">initial_instance_count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span data-line="13"><span class="c1"># Batch inference</span>
+</span><span data-line="14"><span class="n">transformer</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">transformer</span><span class="p">(</span>
+</span><span data-line="15">    <span class="n">instance_count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 </span><span data-line="16">    <span class="n">instance_type</span><span class="o">=</span><span class="s2">&quot;&lt;instance-type&gt;&quot;</span><span class="p">,</span>
 </span><span data-line="17"><span class="p">)</span>
-</span><span data-line="18">
-</span><span data-line="19"><span class="c1"># Inference: batch transform job</span>
-</span><span data-line="20"><span class="n">transformer</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">transformer</span><span class="p">(</span>
-</span><span data-line="21">    <span class="n">instance_count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-</span><span data-line="22">    <span class="n">instance_type</span><span class="o">=</span><span class="s2">&quot;&lt;instance-type&gt;&quot;</span><span class="p">,</span>
-</span><span data-line="23"><span class="p">)</span>
-</span><span data-line="24"><span class="n">transformer</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">&quot;s3://&lt;bucket&gt;/test/&quot;</span><span class="p">,</span> <span class="n">content_type</span><span class="o">=</span><span class="s2">&quot;&lt;content-type&gt;&quot;</span><span class="p">)</span>
+</span><span data-line="18"><span class="n">transformer</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">&quot;s3://&lt;bucket&gt;/test/&quot;</span><span class="p">,</span> <span class="n">content_type</span><span class="o">=</span><span class="s2">&quot;&lt;content-type&gt;&quot;</span><span class="p">)</span>
+</span><span data-line="19">
+</span><span data-line="20"><span class="c1"># Real-time inference</span>
+</span><span data-line="21"><span class="n">predictor</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">deploy</span><span class="p">(</span>
+</span><span data-line="22">    <span class="n">initial_instance_count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span data-line="23">    <span class="n">instance_type</span><span class="o">=</span><span class="s2">&quot;&lt;instance-type&gt;&quot;</span><span class="p">,</span>
+</span><span data-line="24"><span class="p">)</span>
 </span></pre></div>
 </div>
   </div>
