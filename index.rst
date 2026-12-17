@@ -2,7 +2,7 @@
 
 .. rst-class:: hero
 
-Machine learning algorithms for time series data
+Anomaly detection software for time series data
 ================================================
 
 .. rst-class:: hero-sub
