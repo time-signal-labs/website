@@ -366,6 +366,14 @@ article.yue section.hero .hero-top > p.hero-sub {
     text-wrap: pretty;
 }
 
+/* The line break after the sentence's first comma (added in conf.py) applies
+   on desktop only; on phones the sentence wraps normally */
+@media (max-width: 640px) {
+    .hero-sub-break {
+        display: none;
+    }
+}
+
 /* The two buttons under the sentence: Get started (solid) and AWS Marketplace
    (outlined), side by side; smaller on phones so they stay on one line */
 article.yue section.hero .hero-top > p.hero-cta {
