@@ -314,27 +314,27 @@ article.yue .hero-top > a.hero-more:hover {
 
 /* Background of the home page only, in the style of the logo: a grid of small
    grey dots (homepage-grid.svg) with a few coloured dots that grow and shrink
-   (homepage-signals.svg). Each image sits on its own fixed layer behind the
-   page, so dark mode can dim the grid without dimming the coloured dots. The
-   layers stay put while the page scrolls, also on iPhones, which ignore
-   background-attachment: fixed. The files are served from _static/, next to
-   this stylesheet. */
+   (homepage-signals.svg). The files are served from _static/, next to this
+   stylesheet.
+
+   The grid is a fixed layer behind the whole page; it stays put while the page
+   scrolls, also on iPhones, which ignore background-attachment: fixed. The
+   coloured dots are only in the first screen, behind the heading, and scroll
+   away with it, so they never show next to the panel below. */
 body:has(section.hero) {
     isolation: isolate;
     background-color: #fff;
+    /* The coloured-dot layer is as wide as the window: don't let it add a
+       horizontal scrollbar */
+    overflow-x: clip;
 }
 
+/* Radial fade on both layers: the dots are nearly invisible in the middle,
+   behind the heading, and grow clearer towards the edges. The fade is a mask
+   on the layers rather than part of the SVGs, because the SVGs repeat and a
+   fade inside them would repeat with them. */
 body:has(section.hero)::before,
-body:has(section.hero)::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    /* Radial fade: the dots are nearly invisible in the middle, behind the
-       heading, and grow clearer towards the edges of the window. The fade
-       is a mask on the layers rather than part of the SVGs, because the SVGs
-       repeat and a fade inside them would repeat with them. */
+.hero-top::before {
     --dots-fade: radial-gradient(
         ellipse 75% 70% at 50% 48%,
         rgb(0 0 0 / 0.03) 0%,
@@ -344,17 +344,32 @@ body:has(section.hero)::after {
     );
     -webkit-mask-image: var(--dots-fade);
     mask-image: var(--dots-fade);
+    content: "";
+    z-index: -1;
+    pointer-events: none;
 }
 
-/* Both images are tiled at their own size, from the same origin, so the
-   coloured dots sit exactly on grid points and the dots stay small on every
-   screen */
+/* Grey grid: fixed, the size of the window */
 body:has(section.hero)::before {
+    position: fixed;
+    inset: 0;
     background: url("homepage-grid.svg") center top / 960px 960px repeat;
 }
 
-body:has(section.hero)::after {
-    background: url("homepage-signals.svg") center top / 960px 960px repeat;
+/* Coloured dots: the full width of the window and the height of the first
+   screen, from the top of the page (behind the navbar) down to the bottom of
+   the heading block. Both images are tiled at their own size from the same
+   origin, so the coloured dots sit exactly on grid points: here the tiles are
+   placed relative to the window (fixed) like the grid, and on iPhones, where
+   that is ignored, relative to this layer, which starts at the top of the
+   page like the grid. */
+.hero-top::before {
+    position: absolute;
+    top: calc(-1 * var(--sy-s-navbar-height));
+    bottom: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    background: url("homepage-signals.svg") center top / 960px 960px repeat fixed;
 }
 
 /* Dark mode: keep the theme's dark background, and dim only the grey grid,
@@ -369,7 +384,7 @@ html.dark body:has(section.hero)::before {
 
 /* The logo colours are fairly dark: brighten the coloured dots a little so
    they show against the dark background */
-html.dark body:has(section.hero)::after {
+html.dark .hero-top::before {
     filter: brightness(1.4);
 }
 
