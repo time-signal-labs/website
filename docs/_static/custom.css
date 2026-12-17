@@ -280,6 +280,12 @@ a:hover, .nav-link:hover {
     color: var(--gray-11);
 }
 
+/* Size of the home page's body text: the sentence under the main heading and
+   the text of the sections below it. 18px on desktop, 16px on phones. */
+:root {
+    --home-text-size: clamp(1rem, 1.8vw, 1.125rem);
+}
+
 /* Home page: a single screen. The heading, the sentence and the buttons sit
    in the middle of the space between the navbar and the footer, so the
    footer is always in view. Each level from the page body down to the
@@ -358,7 +364,7 @@ article.yue section.hero .hero-top > p.hero-sub {
     /* Same size and spacing as on librechat.ai (18px, line height 1.7).
        Their font, Geist, looks lighter than Inter at the same weight, so
        Inter's light weight matches it */
-    font-size: clamp(1rem, 1.8vw, 1.125rem);
+    font-size: var(--home-text-size);
     font-weight: 300;
     line-height: 1.7;
     color: var(--gray-11);
@@ -492,7 +498,8 @@ article.yue section.home-section > h2 {
 
 article.yue section.home-section > p.home-section-text {
     margin: 0;
-    font-size: 1.125rem;
+    /* Same size as the sentence under the main heading */
+    font-size: var(--home-text-size);
     font-weight: 300;
     line-height: 1.7;
     color: var(--gray-11);
