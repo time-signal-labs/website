@@ -1,0 +1,85 @@
+/* Dotted background for the home page: NOT loaded at the moment.
+
+   To use it again, add it to html_css_files in conf.py:
+
+       html_css_files = ['custom.css', 'homepage-background.css']
+
+   It uses homepage-grid.svg and homepage-signals.svg, which are next to this
+   file in static/. */
+
+/* Background of the home page only, in the style of the logo: a grid of small
+   grey dots (homepage-grid.svg) with a few coloured dots that grow and shrink
+   (homepage-signals.svg). The files are served from _static/, next to this
+   stylesheet.
+
+   The grid is a fixed layer behind the whole page; it stays put while the page
+   scrolls, also on iPhones, which ignore background-attachment: fixed. The
+   coloured dots are only in the area behind the heading. */
+body:has(section.hero) {
+    isolation: isolate;
+    background-color: #fff;
+    /* The coloured-dot layer is as wide as the window: don't let it add a
+       horizontal scrollbar */
+    overflow-x: clip;
+}
+
+/* Radial fade on both layers: the dots are nearly invisible in the middle,
+   behind the heading, and grow clearer towards the edges. The fade is a mask
+   on the layers rather than part of the SVGs, because the SVGs repeat and a
+   fade inside them would repeat with them. */
+body:has(section.hero)::before,
+.hero-top::before {
+    --dots-fade: radial-gradient(
+        ellipse 75% 70% at 50% 48%,
+        rgb(0 0 0 / 0.03) 0%,
+        rgb(0 0 0 / 0.12) 22%,
+        rgb(0 0 0 / 0.7) 48%,
+        #000 70%
+    );
+    -webkit-mask-image: var(--dots-fade);
+    mask-image: var(--dots-fade);
+    content: "";
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Grey grid: fixed, the size of the window */
+body:has(section.hero)::before {
+    position: fixed;
+    inset: 0;
+    background: url("homepage-grid.svg") center top / 960px 960px repeat;
+}
+
+/* Coloured dots: the full width of the window and the height of the first
+   screen, from the top of the page (behind the navbar) down to the bottom of
+   the heading block. The image is one wide strip, centred and repeated only
+   downwards. Both images
+   are centred from the same origin and the strip's width is a multiple of
+   the grid pitch, so the coloured dots sit exactly on grid points: here they are
+   placed relative to the window (fixed) like the grid, and on iPhones, where
+   that is ignored, relative to this layer, which starts at the top of the
+   page like the grid. */
+.hero-top::before {
+    position: absolute;
+    top: calc(-1 * var(--sy-s-navbar-height));
+    bottom: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    background: url("homepage-signals.svg") center top / 2400px 960px repeat-y fixed;
+}
+
+/* Dark mode: keep the theme's dark background, and dim only the grey grid,
+   which would otherwise be bright against the dark background */
+html.dark body:has(section.hero) {
+    background-color: var(--sy-c-background);
+}
+
+html.dark body:has(section.hero)::before {
+    opacity: 0.3;
+}
+
+/* The logo colours are fairly dark: brighten the coloured dots a little so
+   they show against the dark background */
+html.dark .hero-top::before {
+    filter: brightness(1.4);
+}

@@ -108,24 +108,91 @@ body > .sy-page {
     margin-right: auto;
 }
 
-/* Page headings: light, grey and small */
+/* Typography on content pages (Get started and any page with
+   ":layout: page"), as on the librechat.ai documentation: headings in the
+   strongest text colour at weight 500 with slightly tight letter spacing,
+   body text in the text colour at 90% opacity, links in the text colour at
+   weight 500 with an underline. The colours come from the Radix grey scale,
+   so they also work in dark mode. */
+.page {
+    --page-heading: var(--gray-12);
+    --page-text: color-mix(in oklab, var(--gray-12) 90%, transparent);
+}
+
+.page h1,
+.page h2,
+.page h3 {
+    color: var(--page-heading) !important;
+    /* Medium rather than LibreChat's 600: Inter is heavier than their font
+       at the same weight */
+    font-weight: 500 !important;
+}
+
 .page h1 {
-    font-weight: 300 !important;
-    color: var(--gray-11) !important;
-    font-size: 1.35rem !important;
+    font-size: 1.75rem !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.025em;
     margin-top: 0;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.page h2 {
+    font-size: 1.5rem !important;
+    line-height: 1.33 !important;
+    letter-spacing: -0.025em;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.page h3 {
+    font-size: 1.25rem !important;
+    line-height: 1.6 !important;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.page p,
+.page li {
+    color: var(--page-text);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.75;
+}
+
+.page p {
+    margin-bottom: 1.25rem;
+}
+
+.page li {
+    margin: 0.5rem 0;
+}
+
+.page a:not(.headerlink) {
+    color: var(--page-heading);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.page a:not(.headerlink):hover {
+    color: var(--accent-a11);
+}
+
+/* Code examples: 13px, in the body text colour */
+.page pre,
+.page code {
+    font-size: 0.8125rem;
+}
+
+.page pre {
+    line-height: 1.45;
+    color: var(--page-text);
 }
 
 .page a.headerlink {
     display: none;
 }
 
-@media (max-width: 1200px) {
-    .page h1 {
-        line-height: 1.3em !important;
-    }
-}
 
 /* Links turn purple on hover. */
 a:hover, .nav-link:hover {
@@ -143,21 +210,50 @@ a:hover, .nav-link:hover {
     color: var(--gray-11);
 }
 
-/* Home page: the heading and the AWS Marketplace link fill the first screen,
-   centred in the window below the navbar; the features and the code example
-   come into view when scrolling. The hero-top wrapper is added in conf.py. */
-.sy-container.body:has(section.hero) .sy-content {
-    padding-top: 0;
-    padding-bottom: 3rem;
-}
-
-.hero-top {
+/* Home page: a single screen. The heading, the sentence and the buttons sit
+   in the middle of the space between the navbar and the footer, so the
+   footer is always in view. Each level from the page body down to the
+   heading block grows to fill that space. The hero-top wrapper is added in
+   conf.py. */
+.sy-container.body:has(section.hero),
+.sy-container.body:has(section.hero) .sy-content,
+.sy-container.body:has(section.hero) article.yue,
+article.yue section.hero {
     display: flex;
     flex-direction: column;
+}
+
+.sy-container.body:has(section.hero) .sy-content,
+.sy-container.body:has(section.hero) article.yue,
+article.yue section.hero,
+.hero-top {
+    flex: 1 0 auto;
+}
+
+.sy-container.body:has(section.hero) .sy-content {
+    width: 100%;
+    /* Full window width, so the sections below the first screen can reach
+       the page margins; the heading block is centred on its own */
+    max-width: none;
+    padding: 0;
+}
+
+article.yue section.hero > .hero-top {
+    /* The heading block fills most of the first screen, leaving 10rem at the
+       bottom so the title of the first section below shows, and it's clear
+       the page continues */
+    min-height: calc(100vh - var(--sy-s-navbar-height) - 10rem);
+    min-height: calc(100svh - var(--sy-s-navbar-height) - 10rem);
+    position: relative;
+    /* A single centred column as wide as the heading: the sentence under it
+       wraps to the heading's width (see p.hero-sub) */
+    display: grid;
     justify-content: center;
-    min-height: calc(100vh - var(--sy-s-navbar-height));
-    min-height: calc(100svh - var(--sy-s-navbar-height));
-    padding: 2rem 0;
+    align-content: center;
+    /* No bottom margin from the theme (.yue section > div), so the block is
+       truly centred */
+    margin: 0;
+    padding: 2rem 1.5rem;
     box-sizing: border-box;
 }
 
@@ -175,215 +271,175 @@ article.yue section.hero:first-of-type > .hero-top > h1 {
     text-wrap: balance;
 }
 
-/* AWS Marketplace link under the heading, as a button: outlined in the
-   border grey, turning purple on hover */
+/* Second line of the heading in grey, as on librechat.ai */
+.hero-top h1 .hero-h1-muted {
+    color: var(--gray-11);
+}
+
+/* The sentence under the heading saying what the product is: light weight,
+   secondary grey, as wide as the heading */
+article.yue section.hero .hero-top > p.hero-sub {
+    /* As wide as the heading above it: the sentence takes no width of its
+       own (width 0), so the heading alone sets the column width, then it
+       stretches to fill that column (min-width 100%) */
+    width: 0;
+    min-width: 100%;
+    margin: 1.5rem 0 0;
+    /* Same size and spacing as on librechat.ai (18px, line height 1.7).
+       Their font, Geist, looks lighter than Inter at the same weight, so
+       Inter's light weight matches it */
+    font-size: clamp(1rem, 1.8vw, 1.125rem);
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--gray-11);
+    /* Lines fill the heading's width; only the last line is shorter */
+    text-wrap: pretty;
+}
+
+/* The two buttons under the sentence: Get started (solid) and AWS Marketplace
+   (outlined), side by side, stacked on very narrow screens */
 article.yue section.hero .hero-top > p.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
     margin: 2rem 0 0;
     font-size: 1rem;
 }
 
-article.yue section.hero .hero-top > p.hero-cta a {
-    display: inline-block;
-    padding: 0.6rem 1.25rem;
-    border: 1px solid var(--gray-a6);
-    border-radius: 8px;
+article.yue .hero-cta a.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.35rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Solid: the text colour as background (near-black, or near-white in dark
+   mode), turning purple on hover */
+article.yue .hero-cta a.btn-primary {
+    background: var(--gray-12);
+    color: var(--sy-c-background);
+}
+
+article.yue .hero-cta a.btn-primary:hover {
+    background: var(--accent-9);
+    color: #fff;
+}
+
+/* Outlined: border grey on the page background, turning purple on hover */
+article.yue .hero-cta a.btn-secondary {
+    border-color: var(--gray-a6);
     background: var(--sy-c-background);
     color: var(--sy-c-text);
-    font-weight: 400;
-    text-decoration: none;
-    transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-article.yue section.hero .hero-top > p.hero-cta a:hover {
-    color: var(--accent-a11);
+article.yue .hero-cta a.btn-secondary:hover {
     border-color: var(--accent-a8);
-}
-
-/* Arrow at the bottom of the first screen, pointing to the content below. It
-   bobs gently, except for visitors who prefer reduced motion. */
-.hero-top {
-    position: relative;
-}
-
-article.yue .hero-top > a.hero-more {
-    position: absolute;
-    left: 50%;
-    bottom: 1.5rem;
-    transform: translateX(-50%);
-    display: flex;
-    padding: 0.25rem;
-    color: var(--gray-10);
-    border-bottom: none;
-    text-decoration: none;
-    animation: hero-more-bob 2.4s ease-in-out infinite;
-}
-
-article.yue .hero-top > a.hero-more:hover {
     color: var(--accent-a11);
 }
 
-@keyframes hero-more-bob {
-    0%, 100% { transform: translate(-50%, 0); }
-    50% { transform: translate(-50%, 6px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    article.yue .hero-top > a.hero-more {
-        animation: none;
-    }
-}
-
-/* Leave room for the sticky navbar when the arrow scrolls to the content */
-#more {
-    scroll-margin-top: calc(var(--sy-s-navbar-height) + 1.5rem);
-}
-
-/* The content column takes the full width, so the features can spread out */
-.sy-container.body:has(section.hero) .sy-content {
-    width: 100%;
-}
-
-/* Features: a title and a paragraph each, stacked one under the other, left
-   aligned, on a plain panel. */
-.features {
-    display: grid;
-    /* minmax(0, 1fr): the code example scrolls inside its own box on narrow
-       screens instead of widening the page */
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-    /* The text column stays 48rem wide inside the padding */
-    max-width: calc(48rem + 5rem);
-    margin: 0 auto;
-    padding: 2.5rem;
-    box-sizing: border-box;
-    text-align: left;
-    /* Solid background so the background dots don't show behind the text and
-       the code, with the same border and shadow as the cards on
-       flaviagiammarino.com so the panel reads as deliberate */
+/* Full-width sections below the first screen, as on librechat.ai: a band
+   across the whole window with a thin line at the top, the content 1.5rem
+   from the window edges (the same margin as the footer text) */
+article.yue section.home-section {
+    margin: 0;
+    padding: 5rem 1.5rem;
+    border-top: 1px solid var(--gray-a3);
     background: var(--sy-c-background);
-    border: 1px solid var(--gray-a3);
-    border-radius: 12px;
-    box-shadow: 0 2px 8px var(--sy-c-border);
+    text-align: left;
 }
 
-/* Phones: the panel reaches into the page margins, so the text and code keep
-   most of the screen width */
-@media (max-width: 640px) {
-    .features {
-        margin: 0 -1rem;
-        padding: 1.5rem 1rem;
+/* Split section (Data and security): the title at the left margin, the text
+   in a column at the right margin, starting at the same height; stacked on
+   phones */
+article.yue section.home-section-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42rem);
+    column-gap: 4rem;
+    align-items: baseline;
+}
+
+article.yue section.home-section > h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+article.yue section.home-section > p.home-section-text {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--gray-11);
+}
+
+@media (max-width: 720px) {
+    article.yue section.home-section-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    article.yue section.home-section-split > p.home-section-text {
+        margin-top: 1rem;
     }
 }
 
-.yue .features p {
+/* Applications: cards with an icon, a title and a short description, two
+   per row, one per row on phones */
+article.yue section.home-section > .app-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 56rem;
+    margin: 3rem auto 0;
+    text-align: left;
+}
+
+@media (max-width: 640px) {
+    article.yue section.home-section > .app-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.app-card {
+    padding: 1.5rem;
+    border: 1px solid var(--gray-a4);
+    border-radius: 12px;
+    background: var(--sy-c-background);
+}
+
+.app-card svg {
+    display: block;
+    color: var(--gray-11);
+}
+
+.yue .app-card p {
     margin: 0;
 }
 
-.yue .features .feature-title {
+.yue .app-card .app-card-title {
+    margin-top: 1rem;
     font-size: 1rem;
     font-weight: 500;
 }
 
-.yue .features .feature-text {
-    margin-top: 0.5rem;
+.yue .app-card .app-card-text {
+    margin-top: 0.4rem;
     font-size: 0.95rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--gray-11);
 }
 
-/* A paragraph without a title above it (the opening sentence) starts right at
-   the top of the panel */
-.yue .features .feature > .feature-text:first-child {
-    margin-top: 0;
-}
-
-
-/* Code example inside the first feature, under its paragraph */
-.feature .hero-code {
-    margin: 1rem 0 0;
-}
-
-.feature .hero-code pre {
-    font-size: 0.85rem;
-    line-height: 1.6;
-}
-
-/* Background of the home page only, in the style of the logo: a grid of small
-   grey dots (homepage-grid.svg) with a few coloured dots that grow and shrink
-   (homepage-signals.svg). The files are served from _static/, next to this
-   stylesheet.
-
-   The grid is a fixed layer behind the whole page; it stays put while the page
-   scrolls, also on iPhones, which ignore background-attachment: fixed. The
-   coloured dots are only in the first screen, behind the heading, and scroll
-   away with it, so they never show next to the panel below. */
+/* The home page's full-width sections reach the window edges and would add a
+   horizontal scrollbar: clip them. (The dotted background that used to be
+   here is kept, unused, in homepage-background.css.) */
 body:has(section.hero) {
-    isolation: isolate;
-    background-color: #fff;
-    /* The coloured-dot layer is as wide as the window: don't let it add a
-       horizontal scrollbar */
     overflow-x: clip;
-}
-
-/* Radial fade on both layers: the dots are nearly invisible in the middle,
-   behind the heading, and grow clearer towards the edges. The fade is a mask
-   on the layers rather than part of the SVGs, because the SVGs repeat and a
-   fade inside them would repeat with them. */
-body:has(section.hero)::before,
-.hero-top::before {
-    --dots-fade: radial-gradient(
-        ellipse 75% 70% at 50% 48%,
-        rgb(0 0 0 / 0.03) 0%,
-        rgb(0 0 0 / 0.12) 22%,
-        rgb(0 0 0 / 0.7) 48%,
-        #000 70%
-    );
-    -webkit-mask-image: var(--dots-fade);
-    mask-image: var(--dots-fade);
-    content: "";
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* Grey grid: fixed, the size of the window */
-body:has(section.hero)::before {
-    position: fixed;
-    inset: 0;
-    background: url("homepage-grid.svg") center top / 960px 960px repeat;
-}
-
-/* Coloured dots: the full width of the window and the height of the first
-   screen, from the top of the page (behind the navbar) down to the bottom of
-   the heading block. The image is one wide strip, centred and repeated only
-   downwards. Both images
-   are centred from the same origin and the strip's width is a multiple of
-   the grid pitch, so the coloured dots sit exactly on grid points: here they are
-   placed relative to the window (fixed) like the grid, and on iPhones, where
-   that is ignored, relative to this layer, which starts at the top of the
-   page like the grid. */
-.hero-top::before {
-    position: absolute;
-    top: calc(-1 * var(--sy-s-navbar-height));
-    bottom: 0;
-    left: calc(50% - 50vw);
-    width: 100vw;
-    background: url("homepage-signals.svg") center top / 2400px 960px repeat-y fixed;
-}
-
-/* Dark mode: keep the theme's dark background, and dim only the grey grid,
-   which would otherwise be bright against the dark background */
-html.dark body:has(section.hero) {
-    background-color: var(--sy-c-background);
-}
-
-html.dark body:has(section.hero)::before {
-    opacity: 0.3;
-}
-
-/* The logo colours are fairly dark: brighten the coloured dots a little so
-   they show against the dark background */
-html.dark .hero-top::before {
-    filter: brightness(1.4);
 }
 
 /* The landing layout pads the bottom of the article, and the hidden table of

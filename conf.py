@@ -66,19 +66,12 @@ _HERO_TOP = re.compile(
 
 def _wrap_hero_top(app, pagename, templatename, context, doctree):
     if pagename == 'index' and context.get('body'):
-        # The arrow at the bottom of the first screen links to the content below.
-        more = (
-            '<a class="hero-more" href="#more" aria-label="Scroll to more information">'
-            '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" '
-            'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
-            'stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>'
-        )
-        body = _HERO_TOP.sub(r'<div class="hero-top">\1' + more.replace('\\', '\\\\') + '</div>', context['body'], count=1)
-        # Break the heading after "algorithms", so it reads
-        # "Machine learning algorithms / for time series data".
+        body = _HERO_TOP.sub(r'<div class="hero-top">\1</div>', context['body'], count=1)
+        # Two-tone heading: "Anomaly detection software" in the text colour,
+        # "for time series data" in grey on the line below.
         body = body.replace(
-            '<h1>Machine learning algorithms for time series data',
-            '<h1>Machine learning algorithms<br>for time series data',
+            '<h1>Anomaly detection software for time series data',
+            '<h1>Anomaly detection software<br><span class="hero-h1-muted">for time series data</span>',
             1,
         )
         context['body'] = body
