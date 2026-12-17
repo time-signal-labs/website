@@ -74,6 +74,10 @@ data-aria-dark="Switch to auto color mode">
 <p class="hero-cta"><a class="reference external" href="https://aws.amazon.com/marketplace/seller-profile?id=seller-nkd47o2qbdvb2">Available on AWS Marketplace</a></p><a class="hero-more" href="#more" aria-label="Scroll to more information"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></div>
 <div class="features" id="more">
   <div class="feature">
+    <p class="feature-title">Overview</p>
+    <p class="feature-text">Trainable machine learning algorithms for anomaly detection on time series data, packaged as Amazon SageMaker containers and available on AWS Marketplace.</p>
+  </div>
+  <div class="feature">
     <p class="feature-title">Usage</p>
     <p class="feature-text">When you subscribe to an algorithm on AWS Marketplace, you get its Amazon Resource Name (ARN), the identifier that refers to it in code. With the ARN you create an estimator using the SageMaker Python SDK, and train it on your data in Amazon S3, the AWS storage service. The trained model is saved to your S3 bucket.</p>
     <p class="feature-text">After training has completed, there are two inference options. Batch inference makes predictions for a whole dataset stored in S3 and writes the results back to S3. Real-time inference deploys the model to an endpoint, an API that your applications can call to get predictions on new data.</p><div class="hero-code highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">sagemaker.algorithm</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlgorithmEstimator</span>
