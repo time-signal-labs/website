@@ -466,9 +466,9 @@ article.yue section.home-section-split {
 
 article.yue section.home-section > h2 {
     margin: 0;
-    /* Always smaller than the main heading: 40px on desktop, scaling down to
-       20px on phones, where the main heading is about 24px */
-    font-size: clamp(1.25rem, 5vw, 2.5rem);
+    /* Well below the main heading: 30px on desktop, scaling down to 18px on
+       phones, where the main heading is about 24px */
+    font-size: clamp(1.125rem, 3.5vw, 1.875rem);
     font-weight: 300;
     line-height: 1.2;
 }

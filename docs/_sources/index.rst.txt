@@ -7,7 +7,7 @@ Anomaly detection software for time series data
 
 .. rst-class:: hero-sub
 
-Unsupervised machine learning methods for detecting anomalies in time series data, available as Amazon SageMaker algorithms on AWS Marketplace.
+Unsupervised machine learning algorithms for anomaly detection, available on AWS Marketplace for Amazon SageMaker.
 
 .. raw:: html
 
