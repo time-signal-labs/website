@@ -30,3 +30,38 @@ document.addEventListener('DOMContentLoaded', function () {
     setMode(current);
   });
 });
+
+// Menu for phones: the button next to the light/dark switch opens and closes
+// the list of pages. It closes again on a second tap, on a tap anywhere
+// outside it, on Escape, and when a page in it is chosen.
+document.addEventListener('DOMContentLoaded', function () {
+  const button = document.querySelector('.nav-menu-button');
+  const menu = document.getElementById('nav-menu');
+  if (!button || !menu) return;
+
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  }
+
+  button.addEventListener('click', function (event) {
+    event.stopPropagation();
+    setOpen(menu.hidden);
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!menu.hidden && !menu.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !menu.hidden) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setOpen(false); });
+  });
+});
+

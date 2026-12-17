@@ -48,14 +48,84 @@
     margin: 0;
 }
 
-/* Small phones: tighten the navbar so the name and links fit on one line */
-@media (max-width: 400px) {
-    .nav-links-group {
-        gap: 0;
+/* Menu for phones: the menu button sits next to the light/dark switch and
+   opens a small panel under the navbar, at the right edge, listing the same
+   pages as the desktop navbar. Opened and closed in custom.js. Hidden on
+   desktop, where the pages show in the navbar itself. */
+.sy-head-inner {
+    position: relative;
+}
+
+.nav-menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    height: var(--sy-s-navbar-height);
+    padding: 0 0.75rem 0 0.5rem;
+    color: inherit;
+    cursor: pointer;
+}
+
+.nav-menu-button:hover {
+    color: var(--accent-a11);
+}
+
+.nav-menu-button .nav-menu-close,
+.nav-menu-button[aria-expanded="true"] .nav-menu-open {
+    display: none;
+}
+
+.nav-menu-button[aria-expanded="true"] .nav-menu-close {
+    display: block;
+}
+
+.nav-menu {
+    position: absolute;
+    top: calc(var(--sy-s-navbar-height) + 0.25rem);
+    right: 0.75rem;
+    z-index: 30;
+    min-width: 12rem;
+    padding: 0.375rem;
+    border: 1px solid var(--gray-a4);
+    border-radius: 12px;
+    background: var(--sy-c-background);
+    box-shadow: 0 4px 16px var(--gray-a4);
+}
+
+.nav-menu[hidden] {
+    display: none;
+}
+
+.nav-menu-link {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    font-size: 15px;
+    color: var(--sy-c-text);
+    text-decoration: none;
+}
+
+.nav-menu-link:hover {
+    background: var(--gray-a3);
+    color: var(--sy-c-text);
+}
+
+@media (max-width: 640px) {
+    /* Pages move into the menu */
+    .nav-links-group .nav-page {
+        display: none;
     }
 
-    .nav-link {
-        padding: 0.35rem 0.5rem;
+    .nav-menu-button {
+        display: flex;
+    }
+}
+
+@media (min-width: 641px) {
+    /* Never show the panel on desktop, even if it was left open on a narrow
+       window that was then widened */
+    .nav-menu {
+        display: none !important;
     }
 }
 
@@ -401,6 +471,15 @@ article.yue section.home-section > h2 {
     font-size: clamp(1.25rem, 5vw, 2.5rem);
     font-weight: 300;
     line-height: 1.2;
+}
+
+/* On phones the headings are much smaller, and the light weight (300) looks
+   too thin at those sizes: use regular weight there */
+@media (max-width: 640px) {
+    article.yue section.hero:first-of-type > .hero-top > h1,
+    article.yue section.home-section > h2 {
+        font-weight: 400;
+    }
 }
 
 article.yue section.home-section > p.home-section-text {

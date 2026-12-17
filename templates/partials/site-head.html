@@ -1,3 +1,10 @@
+{#- Pages linked from the navbar: on desktop they show next to the company
+    name; on phones they are in the menu opened by the menu button. Add new
+    pages here, as (page name, link text). -#}
+{%- set nav_pages = [
+    ('get-started', 'Get started'),
+] -%}
+
 <div class="sy-head">
   <div class="sy-head-blur"></div>
   <div class="sy-head-inner sy-container mx-auto">
@@ -7,12 +14,25 @@
         <img src="{{ pathto('_static/logo.svg', 1) }}" alt="" width="24" height="24" class="nav-logo">
         <span class="nav-name">Time Signal Labs</span>
       </a>
-      <a href="{{ pathto('get-started') }}" class="nav-link">Get started</a>
+      {%- for page, title in nav_pages %}
+      <a href="{{ pathto(page) }}" class="nav-link nav-page">{{ title }}</a>
+      {%- endfor %}
     </div>
 
     <div class="sy-head-actions flex items-center shrink-0 print:hidden">
       {%- include "components/theme-switch.html" -%}
+      {#- Menu button, phones only. Icons: Lucide menu and x. -#}
+      <button class="nav-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+        <svg class="nav-menu-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <svg class="nav-menu-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
     </div>
+
+    <nav class="nav-menu" id="nav-menu" aria-label="Menu" hidden>
+      {%- for page, title in nav_pages %}
+      <a href="{{ pathto(page) }}" class="nav-menu-link">{{ title }}</a>
+      {%- endfor %}
+    </nav>
 
   </div>
 </div>
