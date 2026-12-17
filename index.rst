@@ -9,9 +9,6 @@ Anomaly detection software for time series data
 
 `Available on AWS Marketplace <https://aws.amazon.com/marketplace/seller-profile?id=seller-nkd47o2qbdvb2>`__
 
-.. What the product is, in one sentence without a title, then how using and
-   buying the algorithms works: a title and a short paragraph each.
-
 .. raw:: html
 
    <div class="features" id="more">
