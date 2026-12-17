@@ -264,7 +264,7 @@ article.yue section.hero > .hero-top {
 /* The selector has to outrank the landing layout's own heading size. */
 article.yue section.hero:first-of-type > .hero-top > h1 {
     /* Scales with the window so the heading always fits on two lines. */
-    font-size: clamp(1.25rem, 6vw, 3.5rem);
+    font-size: clamp(1.25rem, 6.4vw, 3.5rem);
     font-weight: 300;
     line-height: 1.15;
     margin: 0;
@@ -297,7 +297,7 @@ article.yue section.hero .hero-top > p.hero-sub {
 }
 
 /* The two buttons under the sentence: Get started (solid) and AWS Marketplace
-   (outlined), side by side, stacked on very narrow screens */
+   (outlined), side by side; smaller on phones so they stay on one line */
 article.yue section.hero .hero-top > p.hero-cta {
     display: flex;
     flex-wrap: wrap;
@@ -317,6 +317,36 @@ article.yue .hero-cta a.btn {
     font-weight: 500;
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+@media (max-width: 640px) {
+    article.yue section.hero .hero-top > p.hero-cta {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    article.yue .hero-cta a.btn {
+        gap: 0.35rem;
+        padding: 0.55rem 1rem;
+        white-space: nowrap;
+    }
+
+    article.yue .hero-cta a.btn svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* The smallest phones (iPhone SE size): a little tighter still */
+@media (max-width: 360px) {
+    article.yue section.hero .hero-top > p.hero-cta {
+        font-size: 0.8125rem;
+    }
+
+    article.yue .hero-cta a.btn {
+        padding: 0.5rem 0.8rem;
+    }
 }
 
 /* Solid: the text colour as background (near-black, or near-white in dark
@@ -366,7 +396,9 @@ article.yue section.home-section-split {
 
 article.yue section.home-section > h2 {
     margin: 0;
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    /* Always smaller than the main heading: 40px on desktop, scaling down to
+       20px on phones, where the main heading is about 24px */
+    font-size: clamp(1.25rem, 5vw, 2.5rem);
     font-weight: 300;
     line-height: 1.2;
 }
