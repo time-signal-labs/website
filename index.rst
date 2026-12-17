@@ -5,10 +5,6 @@
 Anomaly detection software for time series data
 ================================================
 
-.. rst-class:: hero-sub
-
-Built for Amazon SageMaker
-
 .. rst-class:: hero-cta
 
 `Available on AWS Marketplace <https://aws.amazon.com/marketplace/seller-profile?id=seller-nkd47o2qbdvb2>`__

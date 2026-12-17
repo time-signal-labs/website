@@ -49,6 +49,7 @@ html_theme_options = {
     'light_logo': '_static/logo.svg',
     'dark_logo': '_static/logo.svg',
     'github_url': 'https://github.com/time-signal-labs',
+    'linkedin_url': 'https://www.linkedin.com/company/time-signal-labs',
 }
 
 # -- Home page -----------------------------------------------------------------
