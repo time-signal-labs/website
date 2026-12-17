@@ -3,7 +3,7 @@
 Get started
 ===========
 
-When you subscribe to an algorithm on AWS Marketplace, you get its Amazon Resource Name (ARN). With this ARN, you create an estimator using the SageMaker Python SDK.
+When you subscribe to an algorithm on AWS Marketplace, you get its Amazon Resource Name (ARN). With this ARN, you create an estimator using the SageMaker Python SDK. The code below uses version 2 of the SDK.
 
 .. code-block:: python
 
@@ -24,7 +24,7 @@ You then train it on your data in Amazon S3. The trained model is saved to your 
    # Training
    estimator.fit({"training": "s3://<bucket>/train/"})
 
-After training has completed, there are two inference options. Batch inference makes predictions for a dataset stored in S3 and writes the results back to S3. It supports requests up to 100 MB, and can take up to 1 hour to process.
+After training has completed, there are two inference options. Batch inference makes predictions for a dataset stored in S3 and writes the results back to S3. It supports requests up to 100 MB, and each request can take up to 1 hour to process.
 
 .. code-block:: python
 

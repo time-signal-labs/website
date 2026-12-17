@@ -61,7 +61,7 @@ data-aria-dark="Switch to auto color mode">
             <article class="yue page" role="main">
                 <section id="get-started">
 <h1>Get started<a class="headerlink" href="#get-started" title="Link to this heading">¶</a></h1>
-<p>When you subscribe to an algorithm on AWS Marketplace, you get its Amazon Resource Name (ARN). With this ARN, you create an estimator using the SageMaker Python SDK.</p>
+<p>When you subscribe to an algorithm on AWS Marketplace, you get its Amazon Resource Name (ARN). With this ARN, you create an estimator using the SageMaker Python SDK. The code below uses version 2 of the SDK.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">sagemaker.algorithm</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlgorithmEstimator</span>
 </span><span data-line="2">
 </span><span data-line="3"><span class="c1"># Estimator</span>
@@ -78,7 +78,7 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="2"><span class="n">estimator</span><span class="o">.</span><span class="n">fit</span><span class="p">({</span><span class="s2">&quot;training&quot;</span><span class="p">:</span> <span class="s2">&quot;s3://&lt;bucket&gt;/train/&quot;</span><span class="p">})</span>
 </span></pre></div>
 </div>
-<p>After training has completed, there are two inference options. Batch inference makes predictions for a dataset stored in S3 and writes the results back to S3. It supports requests up to 100 MB, and can take up to 1 hour to process.</p>
+<p>After training has completed, there are two inference options. Batch inference makes predictions for a dataset stored in S3 and writes the results back to S3. It supports requests up to 100 MB, and each request can take up to 1 hour to process.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Batch inference</span>
 </span><span data-line="2"><span class="n">transformer</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">transformer</span><span class="p">(</span>
 </span><span data-line="3">    <span class="n">instance_count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
