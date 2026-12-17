@@ -32,7 +32,7 @@ Pricing and billing
 
 .. rst-class:: home-section-text
 
-Training and inference are billed on a hourly basis through AWS Marketplace. Software charges appear on your AWS bill, in addition to the cost of Amazon SageMaker instances.
+Training and inference are billed per instance hour through AWS Marketplace. Software charges appear on your AWS bill, in addition to the cost of Amazon SageMaker instances.
 
 
 .. toctree::
