@@ -1,0 +1,7 @@
+:layout: 404
+:orphan:
+
+Page not found
+==============
+
+The page you're looking for doesn't exist.

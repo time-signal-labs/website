@@ -382,3 +382,13 @@ html.dark body:has(section.hero)::after {
 section.hero > .toctree-wrapper {
     margin: 0;
 }
+
+/* 404 page, as on flaviagiammarino.com */
+.not-found {
+    padding-top: calc(30vh - var(--sy-s-offset-top));
+    text-align: center;
+}
+
+.yue .not-found a.headerlink {
+    display: none;
+}

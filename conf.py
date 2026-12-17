@@ -14,6 +14,7 @@ copyright = 'Copyright © 2026, Flavia Giammarino.'
 
 extensions = [
     'sphinx.ext.githubpages',
+    'sphinx_sitemap',
 ]
 
 templates_path = ['templates']
@@ -21,13 +22,19 @@ templates_path = ['templates']
 exclude_patterns = ['docs', '.claude', '.idea', 'Thumbs.db', '.DS_Store']
 
 master_doc = 'index'
+sitemap_url_scheme = "{link}"
+sitemap_excludes = ['404.html']
 
 # -- Options for HTML output -------------------------------------------------
 
+html_baseurl = 'https://timesignallabs.com/'
 html_title = 'Time Signal Labs'
 html_short_title = 'Time Signal Labs'
 html_favicon = 'static/favicon.ico'
 html_static_path = ['static']
+# Copied as is to the root of the built site: CNAME, for the custom domain on
+# GitHub Pages
+html_extra_path = ['extra']
 html_css_files = ['custom.css']
 html_js_files = ['custom.js']
 html_show_sourcelink = False

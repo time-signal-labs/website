@@ -68,9 +68,3 @@ Built for Amazon SageMaker
        <p class="feature-text">You subscribe to an algorithm on AWS Marketplace, and the charges appear on your usual AWS bill. You pay for the time your training jobs, batch transform jobs and endpoints are running.</p>
      </div>
    </div>
-
-.. toctree::
-    :hidden:
-
-    algorithms
-    blog

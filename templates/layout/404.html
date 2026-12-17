@@ -1,0 +1,19 @@
+{#- Page not found, as on flaviagiammarino.com. GitHub Pages serves 404.html
+    for any missing path, so <base href="/"> makes its links and stylesheets
+    load from the site root whatever the requested path was. -#}
+{%- extends "layout.html" -%}
+
+{%- block htmltitle -%}
+  <base href="/">
+  {{ super() }}
+{%- endblock -%}
+
+{% block extrahead %}
+<meta name="robots" content="noindex">
+{% endblock %}
+
+{% block body %}
+<div class="not-found">
+  {{ body }}
+</div>
+{% endblock %}
