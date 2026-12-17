@@ -175,19 +175,6 @@ article.yue section.hero:first-of-type > .hero-top > h1 {
     text-wrap: balance;
 }
 
-/* The sentence under the heading saying what the product is: light weight,
-   in a grey halfway between Radix gray 11 (the navbar links) and gray 10,
-   about two lines wide on desktop */
-article.yue section.hero .hero-top > p.hero-sub {
-    max-width: 40rem;
-    margin: 1.25rem auto 0;
-    font-size: clamp(1.05rem, 2vw, 1.2rem);
-    font-weight: 300;
-    line-height: 1.55;
-    color: color-mix(in oklab, var(--gray-11), var(--gray-10));
-    text-wrap: balance;
-}
-
 /* AWS Marketplace link under the heading, as a button: outlined in the
    border grey, turning purple on hover */
 article.yue section.hero .hero-top > p.hero-cta {
@@ -302,6 +289,12 @@ article.yue .hero-top > a.hero-more:hover {
     font-size: 0.95rem;
     line-height: 1.65;
     color: var(--gray-11);
+}
+
+/* A paragraph without a title above it (the opening sentence) starts right at
+   the top of the panel */
+.yue .features .feature > .feature-text:first-child {
+    margin-top: 0;
 }
 
 

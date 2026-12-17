@@ -5,20 +5,19 @@
 Anomaly detection software for time series data
 ================================================
 
-.. rst-class:: hero-sub
-
-Trainable machine learning algorithms for anomaly detection on time series data, packaged as Amazon SageMaker containers and available on AWS Marketplace.
-
 .. rst-class:: hero-cta
 
 `Available on AWS Marketplace <https://aws.amazon.com/marketplace/seller-profile?id=seller-nkd47o2qbdvb2>`__
 
-.. How using and buying the algorithms works: a title and a short paragraph
-   each.
+.. What the product is, in one sentence without a title, then how using and
+   buying the algorithms works: a title and a short paragraph each.
 
 .. raw:: html
 
    <div class="features" id="more">
+     <div class="feature">
+       <p class="feature-text">Trainable machine learning algorithms for anomaly detection on time series data, packaged as Amazon SageMaker containers and available on AWS Marketplace.</p>
+     </div>
      <div class="feature">
        <p class="feature-title">Usage</p>
        <p class="feature-text">When you subscribe to an algorithm on AWS Marketplace, you get its Amazon Resource Name (ARN), the identifier that refers to it in code. With the ARN you create an estimator using the SageMaker Python SDK, and train it on your data in Amazon S3, the AWS storage service. The trained model is saved to your S3 bucket.</p>
