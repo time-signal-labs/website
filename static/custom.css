@@ -243,6 +243,19 @@ article.yue .hero-top > a.hero-more:hover {
     }
 }
 
+/* What the product is, in one sentence between the first screen and the
+   panel: centred, a little larger than body text, light like the heading,
+   on its own without a heading or box */
+article.yue section.hero > p.intro {
+    max-width: 40rem;
+    margin: 1rem auto 3rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 300;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
+}
+
 /* Leave room for the sticky navbar when the arrow scrolls to the content */
 #more {
     scroll-margin-top: calc(var(--sy-s-navbar-height) + 1.5rem);
