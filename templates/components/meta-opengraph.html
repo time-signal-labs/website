@@ -1,0 +1,64 @@
+{#- Meta tags in the head. On the homepage: title, description and Open Graph
+    tags, plus structured data about the company, as on the blog's homepage.
+    Other pages: the theme's default tags. -#}
+{%- if pagename == root_doc -%}
+  {%- set home_title = "Time Signal Labs" -%}
+  {%- set home_description = "Unsupervised machine learning algorithms for time series anomaly detection, available on AWS Marketplace for Amazon SageMaker." -%}
+  <meta name="title" content="{{ home_title }}">
+  <meta name="description" content="{{ home_description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ pageurl|e }}">
+  <meta property="og:title" content="{{ home_title }}">
+  <meta property="og:description" content="{{ home_description }}">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Time Signal Labs",
+    "url": "https://timesignallabs.com",
+    "logo": "https://timesignallabs.com/_static/logo.svg",
+    "description": "{{ home_description }}",
+    "email": "support@timesignallabs.com",
+    "founder": {
+      "@type": "Person",
+      "name": "Flavia Giammarino",
+      "url": "https://flaviagiammarino.com"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via Del Mattatoio Vecchio 25",
+      "postalCode": "65010",
+      "addressLocality": "Spoltore",
+      "addressRegion": "PE",
+      "addressCountry": "IT"
+    },
+    "vatID": "IT02323970687",
+    "knowsAbout": [
+      {
+        "name": "Anomaly Detection",
+        "sameAs": "https://en.wikipedia.org/wiki/Anomaly_detection"
+      },
+      {
+        "name": "Time Series",
+        "sameAs": "https://en.wikipedia.org/wiki/Time_series"
+      },
+      {
+        "name": "Machine Learning",
+        "sameAs": "https://en.wikipedia.org/wiki/Machine_learning"
+      },
+      {
+        "name": "Amazon Web Services",
+        "sameAs": "https://en.wikipedia.org/wiki/Amazon_Web_Services"
+      }
+    ],
+    "sameAs": [
+      "https://github.com/time-signal-labs",
+      "https://www.linkedin.com/company/time-signal-labs",
+      "https://aws.amazon.com/marketplace/seller-profile?id=seller-nkd47o2qbdvb2"
+    ]
+  }
+  </script>
+{%- else -%}
+  {%- include "!components/meta-opengraph.html" -%}
+{%- endif -%}
