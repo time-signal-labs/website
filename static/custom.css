@@ -358,8 +358,10 @@ body:has(section.hero)::before {
 
 /* Coloured dots: the full width of the window and the height of the first
    screen, from the top of the page (behind the navbar) down to the bottom of
-   the heading block. Both images are tiled at their own size from the same
-   origin, so the coloured dots sit exactly on grid points: here the tiles are
+   the heading block. The image is one wide strip, centred and repeated only
+   downwards. Both images
+   are centred from the same origin and the strip's width is a multiple of
+   the grid pitch, so the coloured dots sit exactly on grid points: here they are
    placed relative to the window (fixed) like the grid, and on iPhones, where
    that is ignored, relative to this layer, which starts at the top of the
    page like the grid. */
@@ -369,7 +371,7 @@ body:has(section.hero)::before {
     bottom: 0;
     left: calc(50% - 50vw);
     width: 100vw;
-    background: url("homepage-signals.svg") center top / 960px 960px repeat fixed;
+    background: url("homepage-signals.svg") center top / 2400px 960px repeat-y fixed;
 }
 
 /* Dark mode: keep the theme's dark background, and dim only the grey grid,
