@@ -17,11 +17,8 @@ Anomaly detection software for time series data
    <div class="features" id="more">
      <div class="feature">
        <p class="feature-title">Usage</p>
-       <p class="feature-text">When you subscribe to an algorithm on AWS Marketplace, you get its ARN, the identifier that refers to it in code. With the ARN you create an estimator using the SageMaker Python SDK, and train it on your data in Amazon S3, the AWS storage service. The trained model is saved to your S3 bucket.</p>
+       <p class="feature-text">When you subscribe to an algorithm on AWS Marketplace, you get its Amazon Resource Name (ARN), the identifier that refers to it in code. With the ARN you create an estimator using the SageMaker Python SDK, and train it on your data in Amazon S3, the AWS storage service. The trained model is saved to your S3 bucket.</p>
        <p class="feature-text">After training has completed, there are two inference options. Batch inference makes predictions for a whole dataset stored in S3 and writes the results back to S3. Real-time inference deploys the model to an endpoint, an API that your applications can call to get predictions on new data.</p>
-
-.. SageMaker Python SDK v2. In v3, AlgorithmEstimator is replaced by
-   sagemaker.train.ModelTrainer(algorithm_name=...).
 
 .. rst-class:: hero-code
 
@@ -29,8 +26,9 @@ Anomaly detection software for time series data
 
    from sagemaker.algorithm import AlgorithmEstimator
 
+   # Estimator
    estimator = AlgorithmEstimator(
-       algorithm_arn="<algorithm-arn>",
+       algorithm_arn="<algorithm-arn>", # Algorithm ARN from AWS Marketplace
        role="<sagemaker-execution-role>",
        instance_count=1,
        instance_type="<instance-type>",
