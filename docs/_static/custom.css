@@ -175,14 +175,17 @@ article.yue section.hero:first-of-type > .hero-top > h1 {
     text-wrap: balance;
 }
 
-/* "Built for Amazon SageMaker" under the heading: light weight, in a grey
-   halfway between Radix gray 11 (the navbar links) and gray 10, so at its
-   larger size it reads as light as the navbar links */
+/* The sentence under the heading saying what the product is: light weight,
+   in a grey halfway between Radix gray 11 (the navbar links) and gray 10,
+   about two lines wide on desktop */
 article.yue section.hero .hero-top > p.hero-sub {
-    margin: 1rem 0 0;
-    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    max-width: 40rem;
+    margin: 1.25rem auto 0;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
     font-weight: 300;
+    line-height: 1.55;
     color: color-mix(in oklab, var(--gray-11), var(--gray-10));
+    text-wrap: balance;
 }
 
 /* AWS Marketplace link under the heading, as a button: outlined in the
@@ -241,19 +244,6 @@ article.yue .hero-top > a.hero-more:hover {
     article.yue .hero-top > a.hero-more {
         animation: none;
     }
-}
-
-/* What the product is, in one sentence between the first screen and the
-   panel: centred, a little larger than body text, light like the heading,
-   on its own without a heading or box */
-article.yue section.hero > p.intro {
-    max-width: 40rem;
-    margin: 1rem auto 3rem;
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-    font-weight: 300;
-    line-height: 1.6;
-    text-align: center;
-    text-wrap: balance;
 }
 
 /* Leave room for the sticky navbar when the arrow scrolls to the content */
