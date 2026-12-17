@@ -516,12 +516,12 @@ article.yue .hero-cta a.btn {
     article.yue section.hero .hero-top > p.hero-cta {
         flex-wrap: nowrap;
         gap: 0.5rem;
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
     }
 
     article.yue .hero-cta a.btn {
         gap: 0.3rem;
-        padding: 0.5rem 0.9rem;
+        padding: 0.55rem 1rem;
         /* Not the sentence's tall line height (1.7), which makes the buttons
            look oversized on phones */
         line-height: 1.25;
@@ -529,15 +529,19 @@ article.yue .hero-cta a.btn {
     }
 
     article.yue .hero-cta a.btn svg {
-        width: 13px;
-        height: 13px;
+        width: 14px;
+        height: 14px;
     }
 }
 
 /* The smallest phones (iPhone SE size): a little tighter still */
 @media (max-width: 360px) {
+    article.yue section.hero .hero-top > p.hero-cta {
+        font-size: 0.8125rem;
+    }
+
     article.yue .hero-cta a.btn {
-        padding: 0.45rem 0.75rem;
+        padding: 0.5rem 0.8rem;
     }
 }
 
