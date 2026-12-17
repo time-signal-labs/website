@@ -16,7 +16,7 @@ Anomaly detection software for time series data
 
    <div class="features" id="more">
      <div class="feature">
-       <p class="feature-title">Overview</p>
+       <p class="feature-title">Product</p>
        <p class="feature-text">Trainable machine learning algorithms for anomaly detection on time series data, packaged as Amazon SageMaker containers and available on AWS Marketplace.</p>
      </div>
      <div class="feature">
