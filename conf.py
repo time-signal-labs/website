@@ -60,7 +60,8 @@ html_theme_options = {
 import re
 
 _HERO_TOP = re.compile(
-    r'(<h1>.*?</h1>\s*(?:<p class="hero-sub">.*?</p>\s*)?<p class="hero-cta">.*?</p>)', re.S
+    r'(<h1>.*?</h1>\s*(?:<p class="hero-sub">.*?</p>\s*)?<p class="hero-cta">.*?</p>'
+    r'(?:\s*<div class="hero-chart">.*?</div>)?)', re.S
 )
 
 
@@ -73,14 +74,6 @@ def _wrap_hero_top(app, pagename, templatename, context, doctree):
             '<h1>Anomaly detection software for time series data',
             '<h1>Anomaly detection software<br><span class="hero-h1-muted">for time series data</span>',
             1,
-        )
-        # Sentence under the heading: on desktop, start a new line after its
-        # first comma (the break is hidden on phones, see custom.css).
-        body = re.sub(
-            r'(<p class="hero-sub">[^<,]*,)',
-            r'\1<br class="hero-sub-break">',
-            body,
-            count=1,
         )
         context['body'] = body
 

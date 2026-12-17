@@ -329,7 +329,9 @@ article.yue section.hero > .hero-top {
     /* No bottom margin from the theme (.yue section > div), so the block is
        truly centred */
     margin: 0;
-    padding: 2rem 1.5rem;
+    /* At least 4rem above the heading and below the chart, for when the
+       content is taller than the space and can't be centred */
+    padding: 4rem 1.5rem;
     box-sizing: border-box;
 }
 
@@ -359,8 +361,11 @@ article.yue section.hero .hero-top > p.hero-sub {
        own (width 0), so the heading alone sets the column width, then it
        stretches to fill that column (min-width 100%) */
     width: 0;
-    min-width: 100%;
-    margin: 1.5rem 0 0;
+    /* ...but no wider than 36.5em: on desktop the first part of the sentence,
+       up to the comma, just fits on the first line and the rest goes on the
+       second. On narrower screens the sentence wraps naturally. */
+    min-width: min(100%, 36.5em);
+    margin: 1.5rem auto 0;
     /* Same size and spacing as on librechat.ai (18px, line height 1.7).
        Their font, Geist, looks lighter than Inter at the same weight, so
        Inter's light weight matches it */
@@ -372,12 +377,116 @@ article.yue section.hero .hero-top > p.hero-sub {
     text-wrap: pretty;
 }
 
-/* The line break after the sentence's first comma (added in conf.py) applies
-   on desktop only; on phones the sentence wraps normally */
-@media (max-width: 640px) {
-    .hero-sub-break {
-        display: none;
-    }
+/* Illustration under the buttons: as wide as the heading (like the sentence
+   above it), a grey line with the anomalies marked in the accent colour, and
+   a small legend. Colours come from the theme, so it works in dark mode. */
+article.yue section.hero .hero-top > .hero-chart {
+    width: 0;
+    min-width: 100%;
+    margin: 5.5rem 0 0;
+}
+
+.hero-chart-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.hero-chart-svg .hc-axis {
+    stroke: var(--gray-a4);
+    stroke-width: 1;
+}
+
+.hero-chart-svg .hc-line {
+    fill: none;
+    stroke: var(--gray-9);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.hero-chart-svg .hc-anomaly-band {
+    fill: var(--accent-9);
+    fill-opacity: 0.08;
+}
+
+.hero-chart-svg .hc-anomaly-line {
+    fill: none;
+    stroke: var(--accent-9);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.hero-chart-svg .hc-anomaly {
+    fill: var(--accent-9);
+}
+
+.hero-chart-svg .hc-anomaly-ring {
+    fill: none;
+    stroke: var(--accent-9);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+}
+
+/* Legend as text under the chart, so it stays readable on phones: the line,
+   and one entry for the anomalies, drawn like a Plotly "lines+markers"
+   legend key (a short line with a dot in the middle) on a shaded swatch */
+.hero-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.75rem;
+    color: var(--gray-11);
+}
+
+.hero-chart-legend .hc-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.hero-chart-legend .hc-key-anomalies {
+    position: relative;
+    width: 24px;
+    height: 14px;
+    background: color-mix(in srgb, var(--accent-9) 12%, transparent);
+}
+
+/* The line across the middle */
+.hero-chart-legend .hc-key-anomalies::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--accent-9);
+}
+
+/* The marker in the centre */
+.hero-chart-legend .hc-key-anomalies::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: var(--accent-9);
+}
+
+.hero-chart-legend .hc-key-line {
+    width: 20px;
+    height: 1.5px;
+    background: var(--gray-9);
 }
 
 /* The two buttons under the sentence: Get started (solid) and AWS Marketplace
@@ -407,29 +516,28 @@ article.yue .hero-cta a.btn {
     article.yue section.hero .hero-top > p.hero-cta {
         flex-wrap: nowrap;
         gap: 0.5rem;
-        font-size: 0.875rem;
+        font-size: 0.8125rem;
     }
 
     article.yue .hero-cta a.btn {
-        gap: 0.35rem;
-        padding: 0.55rem 1rem;
+        gap: 0.3rem;
+        padding: 0.5rem 0.9rem;
+        /* Not the sentence's tall line height (1.7), which makes the buttons
+           look oversized on phones */
+        line-height: 1.25;
         white-space: nowrap;
     }
 
     article.yue .hero-cta a.btn svg {
-        width: 14px;
-        height: 14px;
+        width: 13px;
+        height: 13px;
     }
 }
 
 /* The smallest phones (iPhone SE size): a little tighter still */
 @media (max-width: 360px) {
-    article.yue section.hero .hero-top > p.hero-cta {
-        font-size: 0.8125rem;
-    }
-
     article.yue .hero-cta a.btn {
-        padding: 0.5rem 0.8rem;
+        padding: 0.45rem 0.75rem;
     }
 }
 
