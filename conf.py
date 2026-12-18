@@ -66,16 +66,34 @@ _HERO_TOP = re.compile(
 
 
 def _wrap_hero_top(app, pagename, templatename, context, doctree):
-    if pagename == 'index' and context.get('body'):
-        body = _HERO_TOP.sub(r'<div class="hero-top">\1</div>', context['body'], count=1)
-        # Two-tone heading: "Anomaly detection software" in the text colour,
-        # "for time series data" in grey on the line below.
-        body = body.replace(
-            '<h1>Anomaly detection software for time series data',
-            '<h1>Anomaly detection software<br><span class="hero-h1-muted">for time series data</span>',
-            1,
-        )
-        context['body'] = body
+    """Homepage only. The heading's wording, and which part of it is grey, are
+    set in index.rst alone."""
+    if pagename != 'index':
+        return
+
+    # Browser tab title and title meta tags: "Time Signal Labs | <heading>",
+    # using the heading written in index.rst. templates/base.html writes the
+    # tab title; other pages show "Time Signal Labs | <page title>".
+    heading = re.sub(r'<[^>]+>', '', context.get('title') or '').strip()
+    if heading:
+        context['home_title'] = f'{project} | {heading}'
+
+    body = context.get('body')
+    if not body:
+        return
+
+    # Meta description (search results and link previews): the text under the
+    # heading in index.rst, so it's written in one place only.
+    sub = re.search(r'<p class="hero-sub">(.*?)</p>', body, re.S)
+    if sub:
+        text = re.sub(r'<[^>]+>', '', sub.group(1))
+        context['home_description'] = ' '.join(text.split())
+
+    # Wrap the heading, sentence, buttons and chart in one block (the first
+    # screen), so they can be centred together.
+    body = _HERO_TOP.sub(r'<div class="hero-top">\1</div>', body, count=1)
+
+    context['body'] = body
 
 
 def setup(app):

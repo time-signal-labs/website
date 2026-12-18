@@ -2,15 +2,23 @@
     tags, plus structured data about the company, as on the blog's homepage.
     Other pages: the theme's default tags. -#}
 {%- if pagename == root_doc -%}
-  {%- set home_title = "Time Signal Labs" -%}
-  {%- set home_description = "Unsupervised machine learning algorithms for time series anomaly detection, available on AWS Marketplace for Amazon SageMaker." -%}
+  {#- home_title is built in conf.py from the heading in index.rst -#}
+  {#- home_description is the text under the heading in index.rst (see conf.py) -#}
   <meta name="title" content="{{ home_title }}">
-  <meta name="description" content="{{ home_description }}">
+  <meta name="description" content="{{ home_description|e }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ pageurl|e }}">
   <meta property="og:title" content="{{ home_title }}">
-  <meta property="og:description" content="{{ home_description }}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:description" content="{{ home_description|e }}">
+  {#- Preview image shown when the site is shared (1200 x 630): the headline
+      and the chart. The file is static/og-image.png. -#}
+  <meta property="og:image" content="{{ pageurl|e }}_static/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Time Signal Labs: anomaly detection software for time series data. A chart of a seasonal time series with a sudden spike and a missing cycle highlighted.">
+  <meta property="og:site_name" content="{{ project }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ pageurl|e }}_static/og-image.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -18,8 +26,8 @@
     "name": "Time Signal Labs",
     "url": "https://timesignallabs.com",
     "logo": "https://timesignallabs.com/_static/logo.svg",
-    "description": "{{ home_description }}",
-    "email": "support@timesignallabs.com",
+    "description": {{ home_description|tojson }},
+    "email": "contact@timesignallabs.com",
     "founder": {
       "@type": "Person",
       "name": "Flavia Giammarino",

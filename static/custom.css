@@ -23,7 +23,7 @@
 }
 
 .nav-link {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 400;
     padding: 0.35rem 0.75rem;
     white-space: nowrap;
@@ -36,7 +36,7 @@
 
 /* Logo and name linking to the home page */
 .nav-brand {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 500;
     gap: 0.5rem;
     color: inherit;
@@ -100,7 +100,7 @@
     display: block;
     padding: 0.6rem 0.75rem;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     color: var(--sy-c-text);
     text-decoration: none;
 }
@@ -342,15 +342,18 @@ article.yue section.hero > .hero-top {
 /* The selector has to outrank the landing layout's own heading size. */
 article.yue section.hero:first-of-type > .hero-top > h1 {
     /* Scales with the window so the heading always fits on two lines. */
-    font-size: clamp(1.25rem, 6.4vw, 3.5rem);
+    font-size: clamp(1.125rem, 6vw, 3.5rem);
     font-weight: 300;
     line-height: 1.15;
     margin: 0;
     text-wrap: balance;
 }
 
-/* Second line of the heading in grey, as on librechat.ai */
-.hero-top h1 .hero-h1-muted {
+/* Second line of the heading in grey, as on librechat.ai: the part written
+   between asterisks in index.rst (an <em>) goes on its own line */
+.hero-top h1 em {
+    display: block;
+    font-style: normal;
     color: var(--gray-11);
 }
 
@@ -361,11 +364,8 @@ article.yue section.hero .hero-top > p.hero-sub {
        own (width 0), so the heading alone sets the column width, then it
        stretches to fill that column (min-width 100%) */
     width: 0;
-    /* ...but no wider than 36.5em: on desktop the first part of the sentence,
-       up to the comma, just fits on the first line and the rest goes on the
-       second. On narrower screens the sentence wraps naturally. */
-    min-width: min(100%, 36.5em);
-    margin: 1.5rem auto 0;
+    min-width: 100%;
+    margin: 1.5rem 0 0;
     /* Same size and spacing as on librechat.ai (18px, line height 1.7).
        Their font, Geist, looks lighter than Inter at the same weight, so
        Inter's light weight matches it */
@@ -377,10 +377,17 @@ article.yue section.hero .hero-top > p.hero-sub {
     text-wrap: pretty;
 }
 
-/* Illustration under the buttons: as wide as the heading (like the sentence
-   above it), a grey line with the anomalies marked in the accent colour, and
-   a small legend. Colours come from the theme, so it works in dark mode. */
+/* Illustration under the buttons: a hand-drawn seasonal time series with a
+   sudden spike and a missing cycle. As wide as the heading (like the sentence
+   above it). Colours come from the theme, so it works in dark mode: grey for
+   the series, the accent colour for the anomalies. */
 article.yue section.hero .hero-top > .hero-chart {
+    --hc-series: var(--gray-10);
+    --hc-anomaly: var(--accent-9);
+    --hc-expected: var(--gray-9);
+    --hc-grid: var(--gray-a4);
+    --hc-label: var(--gray-11);
+    --hc-surface: var(--sy-c-background);
     width: 0;
     min-width: 100%;
     margin: 5.5rem 0 0;
@@ -393,55 +400,129 @@ article.yue section.hero .hero-top > .hero-chart {
     overflow: visible;
 }
 
-.hero-chart-svg .hc-axis {
-    stroke: var(--gray-a4);
+/* Faint horizontal guides */
+.hc-grid {
+    fill: none;
+    stroke: var(--hc-grid);
     stroke-width: 1;
+    stroke-dasharray: 3 5;
 }
 
-.hero-chart-svg .hc-line {
+/* Gradient colours: under the series, and behind the missing cycle */
+.hc-area-stop {
+    stop-color: var(--hc-series);
+}
+
+.hc-region-stop {
+    stop-color: var(--hc-anomaly);
+}
+
+.hc-line,
+.hc-anomaly-line,
+.hc-expected {
     fill: none;
-    stroke: var(--gray-9);
-    stroke-width: 1.5;
-    stroke-linejoin: round;
     stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.hero-chart-svg .hc-anomaly-band {
-    fill: var(--accent-9);
-    fill-opacity: 0.08;
-}
-
-.hero-chart-svg .hc-anomaly-line {
-    fill: none;
-    stroke: var(--accent-9);
+.hc-line {
+    stroke: var(--hc-series);
     stroke-width: 2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
 }
 
-.hero-chart-svg .hc-anomaly {
-    fill: var(--accent-9);
+/* Dashed line: where the missing cycle was expected */
+.hc-expected {
+    stroke: var(--hc-expected);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 6;
 }
 
-.hero-chart-svg .hc-anomaly-ring {
+.hc-anomaly-line {
+    stroke: var(--hc-anomaly);
+    stroke-width: 2.4;
+}
+
+.hc-boundary {
     fill: none;
-    stroke: var(--accent-9);
-    stroke-opacity: 0.35;
+    stroke: var(--hc-anomaly);
+    stroke-width: 1;
+    stroke-opacity: 0.32;
+    stroke-dasharray: 3 5;
+}
+
+/* Spike marker */
+.hc-halo {
+    fill: var(--hc-anomaly);
+    fill-opacity: 0.12;
+}
+
+.hc-ring {
+    fill: var(--hc-surface);
+    stroke: var(--hc-anomaly);
     stroke-width: 1.5;
 }
 
-/* Legend as text under the chart, so it stays readable on phones: the line,
-   and one entry for the anomalies, drawn like a Plotly "lines+markers"
-   legend key (a short line with a dot in the middle) on a shaded swatch */
+.hc-point {
+    fill: var(--hc-anomaly);
+}
+
+/* Start and end of the missing cycle */
+.hc-endpoint {
+    fill: var(--hc-anomaly);
+    stroke: var(--hc-surface);
+    stroke-width: 1.5;
+}
+
+/* The drawing with its two labels on top. The labels are page text, not part
+   of the SVG, so they keep the same readable size on every screen while the
+   drawing scales. Their positions are percentages of the drawing's size. */
+.hero-chart-plot {
+    display: block;
+    position: relative;
+}
+
+.hero-chart-label {
+    position: absolute;
+    /* Level with the top of the spike (y = 29 of 200 in the drawing) */
+    top: 14.5%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--hc-anomaly);
+}
+
+/* Just to the right of the spike's marker (x = 224 of 760) */
+.hero-chart-label-spike {
+    left: calc(29.5% + 0.9rem);
+}
+
+/* Centred over the shaded interval (x = 550.5 of 760) */
+.hero-chart-label-cycle {
+    left: 72.43%;
+    transform: translate(-50%, -50%);
+}
+
+/* On phones there isn't room for both labels side by side: the spike's label
+   goes to the left of its marker */
+@media (max-width: 640px) {
+    .hero-chart-label-spike {
+        left: auto;
+        right: calc(70.5% + 0.55rem);
+    }
+}
+
+/* Legend as text under the chart, so it stays readable on phones */
 .hero-chart-legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 0.25rem 1.25rem;
+    gap: 0.25rem 1.5rem;
     margin: 0.75rem 0 0;
     font-size: 0.75rem;
-    color: var(--gray-11);
+    color: var(--hc-label);
 }
 
 .hero-chart-legend .hc-item {
@@ -451,42 +532,53 @@ article.yue section.hero .hero-top > .hero-chart {
     white-space: nowrap;
 }
 
-.hero-chart-legend .hc-key-anomalies {
-    position: relative;
-    width: 24px;
-    height: 14px;
-    background: color-mix(in srgb, var(--accent-9) 12%, transparent);
-}
-
-/* The line across the middle */
-.hero-chart-legend .hc-key-anomalies::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    right: 2px;
-    top: 50%;
-    height: 2px;
-    margin-top: -1px;
-    background: var(--accent-9);
-}
-
-/* The marker in the centre */
-.hero-chart-legend .hc-key-anomalies::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    border-radius: 50%;
-    background: var(--accent-9);
+.hero-chart-legend .hc-key {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 22px;
+    height: 0;
 }
 
 .hero-chart-legend .hc-key-line {
-    width: 20px;
-    height: 1.5px;
-    background: var(--gray-9);
+    border-top: 2px solid var(--hc-series);
+}
+
+.hero-chart-legend .hc-key-expected {
+    border-top: 2px dashed var(--hc-expected);
+}
+
+/* Line with a dot in the middle */
+.hero-chart-legend .hc-key-anomalies {
+    position: relative;
+    border-top: 2.4px solid var(--hc-anomaly);
+}
+
+.hero-chart-legend .hc-key-anomalies::after {
+    content: "";
+    position: absolute;
+    top: -4.5px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translateX(-50%);
+    background: var(--hc-anomaly);
+    border-radius: 50%;
+}
+
+/* On phones the drawing is less than half its desktop size: thicker lines and
+   larger labels keep it readable */
+@media (max-width: 640px) {
+    .hc-line {
+        stroke-width: 3;
+    }
+
+    .hc-anomaly-line {
+        stroke-width: 3.2;
+    }
+
+    .hero-chart-legend .hc-key {
+        width: 17px;
+    }
 }
 
 /* The two buttons under the sentence: Get started (solid) and AWS Marketplace
@@ -615,6 +707,78 @@ article.yue section.home-section > p.home-section-text {
     font-weight: 300;
     line-height: 1.7;
     color: var(--gray-11);
+}
+
+/* How it works: the title, then three numbered steps in three columns (one
+   column on phones). Each step has a short title and one sentence, in the
+   same type as the other sections' text. */
+article.yue section.home-section > ol.home-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 4rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+article.yue ol.home-steps > li {
+    margin: 0;
+    padding: 0;
+}
+
+article.yue ol.home-steps > li::marker {
+    content: none;
+}
+
+article.yue ol.home-steps .home-step-number {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--accent-9);
+}
+
+article.yue ol.home-steps h3 {
+    margin: 0 0 0.25rem;
+    font-size: var(--home-text-size);
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--gray-12);
+}
+
+article.yue ol.home-steps p {
+    margin: 0;
+    font-size: var(--home-text-size);
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--gray-11);
+}
+
+@media (max-width: 720px) {
+    article.yue section.home-section > ol.home-steps {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 1.5rem;
+    }
+
+    article.yue ol.home-steps .home-step-number {
+        margin-bottom: 0.25rem;
+    }
+}
+
+/* Links in a section's text (the support email): the heading colour,
+   underlined, turning purple on hover */
+article.yue section.home-section > p.home-section-text a {
+    color: var(--gray-12);
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+article.yue section.home-section > p.home-section-text a:hover {
+    color: var(--accent-a11);
 }
 
 @media (max-width: 720px) {

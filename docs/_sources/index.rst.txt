@@ -1,33 +1,89 @@
 :layout: landing
 
+.. The part of the heading between asterisks goes on its own line, in grey.
+
 .. rst-class:: hero
 
-Anomaly detection software for time series data
-================================================
+Anomaly detection algorithms *for time series data*
+====================================================
 
 .. rst-class:: hero-sub
 
-Unsupervised machine learning algorithms for time series anomaly detection, available on AWS Marketplace for Amazon SageMaker.
+Unsupervised machine learning algorithms for detecting anomalies in time series data, available on AWS Marketplace for Amazon SageMaker.
 
 .. raw:: html
 
    <p class="hero-cta"><a class="btn btn-primary" href="get-started.html">Get started<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-secondary" href="https://aws.amazon.com/marketplace/seller-profile?id=seller-nkd47o2qbdvb2">AWS Marketplace<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
 
-.. Illustration under the buttons: a time series with two anomalies marked.
-   Generated data, for illustration only.
+.. Illustration under the buttons: a seasonal time series with a sudden spike
+   and a missing cycle. Illustrative data only, drawn by hand as SVG paths.
 
 .. raw:: html
 
    <div class="hero-chart">
-     <svg class="hero-chart-svg" viewBox="0 0 720 184" role="img" aria-label="Illustration: a seasonal time series with two detected anomalies, a sudden spike and a missing cycle" xmlns="http://www.w3.org/2000/svg">
-       <rect class="hc-anomaly-band" x="430.2" y="0" width="147.4" height="180"/>
-       <line class="hc-axis" x1="0" y1="180" x2="720" y2="180"/>
-       <polyline class="hc-line" points="0.0,106.6 3.0,104.6 6.0,94.5 9.0,90.4 12.0,87.0 15.0,82.3 18.1,77.6 21.1,75.3 24.1,74.0 27.1,70.9 30.1,69.4 33.1,66.0 36.1,66.0 39.1,66.4 42.1,66.7 45.1,67.7 48.1,69.1 51.1,70.8 54.2,76.2 57.2,79.1 60.2,85.1 63.2,94.6 66.2,100.9 69.2,107.1 72.2,108.7 75.2,115.4 78.2,116.8 81.2,123.3 84.2,127.0 87.2,129.1 90.3,133.1 93.3,135.0 96.3,143.8 99.3,144.0 102.3,151.3 105.3,155.4 108.3,158.5 111.3,164.6 114.3,162.7 117.3,163.0 120.3,161.4 123.3,160.9 126.4,156.5 129.4,154.5 132.4,150.7 135.4,149.9 138.4,150.0 141.4,146.8 144.4,143.7 147.4,141.3 150.4,139.8 153.4,134.5 156.4,130.1 159.4,128.8 162.5,119.7 165.5,113.0 168.5,106.9 171.5,105.8 174.5,97.7 177.5,96.3 180.5,96.5 183.5,92.5 186.5,93.6 189.5,91.3 192.5,83.8 195.5,80.1 198.6,80.9 201.6,79.8 204.6,74.9 207.6,75.4 210.6,74.7 213.6,14.0 216.6,70.6 219.6,77.3 222.6,82.3 225.6,81.9 228.6,85.2 231.6,93.4 234.7,93.2 237.7,98.6 240.7,102.4 243.7,106.1 246.7,110.7 249.7,112.1 252.7,112.4 255.7,121.7 258.7,123.1 261.7,126.8 264.7,132.7 267.7,137.7 270.8,147.9 273.8,149.6 276.8,152.1 279.8,153.0 282.8,155.4 285.8,158.9 288.8,158.9 291.8,151.5 294.8,150.0 297.8,153.3 300.8,148.3 303.8,145.5 306.9,143.0 309.9,145.2 312.9,139.1 315.9,132.8 318.9,126.8 321.9,120.4 324.9,117.0 327.9,114.3 330.9,105.5 333.9,95.4 336.9,85.6 339.9,78.5 343.0,74.5 346.0,66.5 349.0,67.8 352.0,69.9 355.0,66.5 358.0,66.8 361.0,69.7 364.0,71.5 367.0,73.8 370.0,73.9 373.0,82.1 376.0,82.3 379.1,86.8 382.1,90.7 385.1,97.2 388.1,99.2 391.1,107.9 394.1,115.8 397.1,126.3 400.1,130.4 403.1,139.6 406.1,145.0 409.1,153.7 412.1,155.8 415.2,158.2 418.2,162.1 421.2,162.2 424.2,164.7 427.2,164.8 430.2,162.2 433.2,160.9 436.2,155.7 439.2,156.8 442.2,159.0 445.2,160.1 448.2,164.0 451.3,162.3 454.3,165.5 457.3,163.7 460.3,162.1 463.3,161.1 466.3,158.4 469.3,161.3 472.3,155.0 475.3,160.2 478.3,158.4 481.3,163.5 484.3,159.2 487.4,164.2 490.4,161.1 493.4,162.2 496.4,161.1 499.4,161.7 502.4,161.4 505.4,161.1 508.4,156.6 511.4,160.6 514.4,159.7 517.4,160.4 520.4,159.3 523.5,161.9 526.5,161.5 529.5,159.5 532.5,161.7 535.5,160.1 538.5,162.5 541.5,158.1 544.5,160.8 547.5,156.7 550.5,158.1 553.5,158.4 556.5,156.0 559.6,155.4 562.6,155.3 565.6,156.2 568.6,157.6 571.6,162.0 574.6,158.6 577.6,160.9 580.6,157.3 583.6,153.9 586.6,154.5 589.6,148.3 592.6,144.3 595.7,144.0 598.7,143.8 601.7,140.6 604.7,139.3 607.7,131.1 610.7,125.2 613.7,126.7 616.7,118.1 619.7,116.3 622.7,104.8 625.7,94.5 628.7,91.6 631.8,83.1 634.8,75.6 637.8,69.5 640.8,69.4 643.8,69.2 646.8,69.7 649.8,69.5 652.8,68.1 655.8,73.8 658.8,77.1 661.8,76.5 664.8,83.0 667.9,86.0 670.9,86.1 673.9,92.1 676.9,100.6 679.9,104.6 682.9,108.0 685.9,114.7 688.9,129.2 691.9,133.3 694.9,140.7 697.9,147.8 700.9,158.0 704.0,155.7 707.0,158.5 710.0,161.9 713.0,166.0 716.0,165.2 719.0,164.3"/>
-       <polyline class="hc-anomaly-line" points="430.2,162.2 433.2,160.9 436.2,155.7 439.2,156.8 442.2,159.0 445.2,160.1 448.2,164.0 451.3,162.3 454.3,165.5 457.3,163.7 460.3,162.1 463.3,161.1 466.3,158.4 469.3,161.3 472.3,155.0 475.3,160.2 478.3,158.4 481.3,163.5 484.3,159.2 487.4,164.2 490.4,161.1 493.4,162.2 496.4,161.1 499.4,161.7 502.4,161.4 505.4,161.1 508.4,156.6 511.4,160.6 514.4,159.7 517.4,160.4 520.4,159.3 523.5,161.9 526.5,161.5 529.5,159.5 532.5,161.7 535.5,160.1 538.5,162.5 541.5,158.1 544.5,160.8 547.5,156.7 550.5,158.1 553.5,158.4 556.5,156.0 559.6,155.4 562.6,155.3 565.6,156.2 568.6,157.6 571.6,162.0 574.6,158.6 577.6,160.9"/>
-       <circle class="hc-anomaly-ring" cx="213.6" cy="14.0" r="9"/><circle class="hc-anomaly" cx="213.6" cy="14.0" r="4"/>
+     <span class="hero-chart-plot">
+     <svg class="hero-chart-svg" viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hc-title hc-description">
+       <title id="hc-title">Time series anomaly detection</title>
+       <desc id="hc-description">Illustration: a seasonal time series with two detected anomalies, a sudden spike and a missing seasonal cycle. The dashed line shows the expected seasonal behavior.</desc>
+       <defs>
+         <linearGradient id="hc-area" x1="0" y1="0" x2="0" y2="1">
+           <stop offset="0%" class="hc-area-stop" stop-opacity=".14"/>
+           <stop offset="100%" class="hc-area-stop" stop-opacity="0"/>
+         </linearGradient>
+         <linearGradient id="hc-region" x1="0" y1="0" x2="0" y2="1">
+           <stop offset="0%" class="hc-region-stop" stop-opacity=".025"/>
+           <stop offset="100%" class="hc-region-stop" stop-opacity=".105"/>
+         </linearGradient>
+         <linearGradient id="hc-fade">
+           <stop offset="0%" stop-color="white" stop-opacity="0"/>
+           <stop offset="5%" stop-color="white"/>
+           <stop offset="95%" stop-color="white"/>
+           <stop offset="100%" stop-color="white" stop-opacity="0"/>
+         </linearGradient>
+         <mask id="hc-mask"><rect width="760" height="234" fill="url(#hc-fade)"/></mask>
+         <path id="hc-series" d="M 0 139 C 9 126, 14 108, 22 100 S 32 82, 39 79 S 49 72, 56 74 S 65 73, 72 81 C 81 85, 86 101, 93 110 S 103 136, 111 144 S 122 164, 131 169 S 145 175, 153 172 S 166 161, 173 151 S 184 128, 191 116 S 202 93, 209 89 L 214 86 L 219 82 L 224 29 L 229 80 L 234 83 C 242 82, 249 93, 255 102 S 265 123, 272 135 S 283 155, 291 161 S 303 171, 312 170 S 325 164, 333 154 S 345 135, 352 122 S 362 95, 370 89 S 382 75, 390 76 S 403 72, 411 80 S 423 96, 430 107 S 440 132, 448 144 S 461 165, 470 170 L 477 172 L 484 169 L 491 172 L 498 170 L 505 173 L 512 171 L 519 172 L 526 168 L 533 171 L 540 170 L 547 172 L 554 169 L 561 171 L 568 170 L 575 173 L 582 170 L 589 171 L 596 168 L 603 170 L 610 169 L 617 172 L 624 169 L 631 170 C 640 168, 647 157, 654 146 S 665 124, 672 112 S 684 89, 692 84 S 704 74, 713 76 S 726 80, 733 89 S 745 106, 752 119 L 760 134"/>
+       </defs>
+       <g mask="url(#hc-mask)">
+         <g class="hc-grid"><path d="M 0 52 H 760"/><path d="M 0 98 H 760"/><path d="M 0 144 H 760"/><path d="M 0 190 H 760"/></g>
+         <rect x="470" y="52" width="161" height="138" rx="5" fill="url(#hc-region)"/>
+         <g class="hc-boundary"><path d="M 470 52 V 190"/><path d="M 631 52 V 190"/></g>
+         <path fill="url(#hc-area)" d="M 0 139 C 17 108, 29 75, 53 74 S 87 101, 105 134 S 128 175, 147 173 S 178 140, 193 114 S 213 80, 226 80 S 252 94, 270 132 S 296 171, 311 170 S 341 145, 353 120 S 375 76, 394 76 S 423 95, 439 131 S 461 170, 477 172 L 631 170 C 651 166, 663 125, 679 101 S 702 73, 715 76 S 743 102, 760 134 V 190 H 0 Z"/>
+         <path class="hc-expected" d="M 470 170 C 488 171, 500 152, 513 124 S 535 76, 551 76 S 580 95, 593 123 S 614 170, 631 170"/>
+         <use href="#hc-series" class="hc-line"/>
+         <path class="hc-anomaly-line" d="M 470 170 L 477 172 484 169 491 172 498 170 L 505 173 512 171 519 172 526 168 L 533 171 540 170 547 172 554 169 L 561 171 568 170 575 173 582 170 L 589 171 596 168 603 170 610 169 L 617 172 624 169 631 170"/>
+         <path class="hc-anomaly-line" d="M 219 82 L 224 29 L 229 80"/>
+       </g>
+       <circle class="hc-halo" cx="224" cy="29" r="12"/>
+       <circle class="hc-ring" cx="224" cy="29" r="6"/>
+       <circle class="hc-point" cx="224" cy="29" r="3.5"/>
+       <circle class="hc-endpoint" cx="470" cy="170" r="3.5"/>
+       <circle class="hc-endpoint" cx="631" cy="170" r="3.5"/>
      </svg>
-     <p class="hero-chart-legend"><span class="hc-item"><span class="hc-key hc-key-line"></span>Time series</span><span class="hc-item"><span class="hc-key hc-key-anomalies"></span>Anomalies</span></p>
+     <span class="hero-chart-label hero-chart-label-spike" aria-hidden="true">Sudden spike</span>
+     <span class="hero-chart-label hero-chart-label-cycle" aria-hidden="true">Missing cycle</span>
+     </span>
+     <p class="hero-chart-legend" aria-hidden="true"><span class="hc-item"><span class="hc-key hc-key-line"></span>Time series</span><span class="hc-item"><span class="hc-key hc-key-expected"></span>Expected behavior</span><span class="hc-item"><span class="hc-key hc-key-anomalies"></span>Detected anomalies</span></p>
    </div>
+
+.. The three steps to use the software, in three columns under the title.
+
+.. rst-class:: home-section home-section-steps
+
+How it works
+------------
+
+.. raw:: html
+
+   <ol class="home-steps">
+     <li><span class="home-step-number" aria-hidden="true">01</span><h3>Select an algorithm</h3>
+         <p>Subscribe to an algorithm on AWS Marketplace.</p>
+     </li>
+     <li><span class="home-step-number" aria-hidden="true">02</span><h3>Train a model</h3>
+         <p>Train a model on your data in Amazon SageMaker. No anomaly labels are required.</p>
+      </li>
+     <li><span class="home-step-number" aria-hidden="true">03</span><h3>Detect anomalies</h3><p>
+      Use the trained model to identify unusual observations and unexpected patterns in new data.</p></li>
+   </ol>
 
 .. rst-class:: home-section home-section-split
 
@@ -36,7 +92,7 @@ Algorithms and training
 
 .. rst-class:: home-section-text
 
-The software implements anomaly detection methods from published research. Models are trained on your historical time series data without requiring labeled anomalies. Once trained, they identify unusual observations in new data.
+The algorithms implement anomaly detection methods from published research. Models are trained on your historical time series data without requiring labeled anomalies. Once trained, they identify unusual observations in new data.
 
 .. rst-class:: home-section home-section-split
 
@@ -55,6 +111,15 @@ Pricing and billing
 .. rst-class:: home-section-text
 
 Training and inference are billed per instance hour through AWS Marketplace. Software charges appear on your AWS bill, in addition to the cost of Amazon SageMaker instances.
+
+.. rst-class:: home-section home-section-split
+
+Support
+-------
+
+.. rst-class:: home-section-text
+
+For questions about the algorithms, contact `support@timesignallabs.com <mailto:support@timesignallabs.com>`_.
 
 
 .. toctree::
