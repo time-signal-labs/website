@@ -110,7 +110,7 @@ They are distributed as Amazon SageMaker AI algorithms, with prebuilt Docker ima
 .. raw:: html
 
    <div class="home-flow">
-     <!-- Reusable SVG icons: Lucide (lucide.dev) database, box, package, table and activity -->
+     <!-- Reusable SVG icons: Lucide (lucide.dev) database, box, folder, table and activity -->
      <svg
        class="home-flow-symbols"
        xmlns="http://www.w3.org/2000/svg"
@@ -129,10 +129,7 @@ They are distributed as Amazon SageMaker AI algorithms, with prebuilt Docker ima
        </symbol>
 
        <symbol id="flow-artifact" viewBox="0 0 24 24">
-      <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
-      <path d="M12 22V12" />
-      <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
-      <path d="m7.5 4.27 9 5.15" />
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
        </symbol>
 
        <symbol id="flow-data" viewBox="0 0 24 24">
@@ -146,9 +143,6 @@ They are distributed as Amazon SageMaker AI algorithms, with prebuilt Docker ima
       <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
        </symbol>
 
-       <symbol id="flow-arrow" viewBox="0 0 32 16">
-         <path d="M1 8h29M24 2l6 6-6 6" />
-       </symbol>
      </svg>
 
      <div
@@ -181,13 +175,7 @@ They are distributed as Amazon SageMaker AI algorithms, with prebuilt Docker ima
          </div>
        </div>
 
-       <svg
-         class="home-flow-arrow home-flow-training-arrow-in"
-         viewBox="0 0 32 16"
-         aria-hidden="true"
-       >
-         <use href="#flow-arrow" />
-       </svg>
+       <span class="diagram-arrow home-flow-arrow home-flow-training-arrow-in" aria-hidden="true"></span>
 
        <!-- Training: Docker image -->
        <div
@@ -205,13 +193,7 @@ They are distributed as Amazon SageMaker AI algorithms, with prebuilt Docker ima
          </div>
        </div>
 
-       <svg
-         class="home-flow-arrow home-flow-training-arrow-out"
-         viewBox="0 0 32 16"
-         aria-hidden="true"
-       >
-         <use href="#flow-arrow" />
-       </svg>
+       <span class="diagram-arrow home-flow-arrow home-flow-training-arrow-out" aria-hidden="true"></span>
 
        <!-- Training: output -->
        <div
@@ -251,13 +233,7 @@ They are distributed as Amazon SageMaker AI algorithms, with prebuilt Docker ima
          </div>
        </div>
 
-       <svg
-         class="home-flow-arrow home-flow-inference-arrow-in"
-         viewBox="0 0 32 16"
-         aria-hidden="true"
-       >
-         <use href="#flow-arrow" />
-       </svg>
+       <span class="diagram-arrow home-flow-arrow home-flow-inference-arrow-in" aria-hidden="true"></span>
 
        <!-- Inference: Docker image -->
        <div
@@ -275,13 +251,7 @@ They are distributed as Amazon SageMaker AI algorithms, with prebuilt Docker ima
          </div>
        </div>
 
-       <svg
-         class="home-flow-arrow home-flow-inference-arrow-out"
-         viewBox="0 0 32 16"
-         aria-hidden="true"
-       >
-         <use href="#flow-arrow" />
-       </svg>
+       <span class="diagram-arrow home-flow-arrow home-flow-inference-arrow-out" aria-hidden="true"></span>
 
        <!-- Inference: output -->
        <div
@@ -322,7 +292,7 @@ Training and inference run on Amazon SageMaker AI instances in your own AWS acco
        <span class="home-diagram-item">Model artifacts</span>
        <span class="home-diagram-item">Inference outputs</span>
      </div>
-     <svg class="home-diagram-sign home-diagram-sign-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+     <span class="home-diagram-sign home-diagram-sign-arrow" aria-hidden="true"><span class="diagram-arrow"></span><span class="diagram-arrow diagram-arrow-back"></span></span>
      <div class="home-diagram-group" aria-hidden="true">
        <span class="home-diagram-title">Amazon SageMaker AI</span>
        <span class="home-diagram-item">Training</span>
@@ -352,7 +322,7 @@ Training and inference are billed per instance hour through AWS Marketplace. Sof
        <span class="home-diagram-item">Inference image</span>
        <span class="home-diagram-note">Software charges</span>
      </div>
-     <svg class="home-diagram-sign" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+     <span class="home-diagram-sign diagram-plus" aria-hidden="true"></span>
      <div class="home-diagram-group" aria-hidden="true">
        <span class="home-diagram-title">Amazon SageMaker AI</span>
        <span class="home-diagram-item">Training instances</span>

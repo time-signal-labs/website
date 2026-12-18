@@ -849,8 +849,91 @@ article.yue section.home-section > .home-diagram {
     color: var(--gray-11);
 }
 
-.home-diagram-sign {
-    color: var(--gray-10);
+/* Arrows and signs between boxes, in every diagram. They are drawn here, not
+   taken from an icon set, so they all share one colour and one line
+   thickness: --diagram-line and --diagram-line-width.
+
+   .diagram-arrow is a line with an open arrowhead at its right end. It
+   stretches to the width it is given, and the line and head stay the same
+   thickness at any length. */
+:root {
+    --diagram-line: var(--gray-10);
+    --diagram-line-width: 1.5px;
+}
+
+.diagram-arrow {
+    position: relative;
+    display: block;
+    width: 2rem;
+    height: 0.625rem;
+    color: var(--diagram-line);
+}
+
+/* The line */
+.diagram-arrow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 1px;
+    top: 50%;
+    height: var(--diagram-line-width);
+    margin-top: calc(var(--diagram-line-width) / -2);
+    border-radius: 1px;
+    background: currentColor;
+}
+
+/* The head: two sides of a small square, turned 45 degrees */
+.diagram-arrow::after {
+    content: "";
+    position: absolute;
+    right: 1px;
+    top: 50%;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    margin-top: -0.21875rem;
+    box-sizing: border-box;
+    border-top: var(--diagram-line-width) solid currentColor;
+    border-right: var(--diagram-line-width) solid currentColor;
+    border-radius: 1px;
+    transform: rotate(45deg);
+}
+
+/* Pointing left */
+.diagram-arrow-back {
+    transform: rotate(180deg);
+}
+
+/* A plus sign: two crossed lines of the same thickness */
+.diagram-plus {
+    position: relative;
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    color: var(--diagram-line);
+}
+
+.diagram-plus::before,
+.diagram-plus::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: var(--diagram-line-width);
+    margin-top: calc(var(--diagram-line-width) / -2);
+    border-radius: 1px;
+    background: currentColor;
+}
+
+.diagram-plus::after {
+    transform: rotate(90deg);
+}
+
+/* Two-way arrow ("Your AWS account"): one arrow each way, one above the
+   other */
+.home-diagram-sign-arrow {
+    display: grid;
+    gap: 0.25rem;
 }
 
 @media (max-width: 720px) {
@@ -932,9 +1015,9 @@ article.yue section.home-section > .home-flow {
 
     grid-template-columns:
         minmax(0, 1fr)
-        minmax(1.5rem, 2.5rem)
+        2.5rem
         minmax(14rem, 1.35fr)
-        minmax(1.5rem, 2.5rem)
+        2.5rem
         minmax(0, 1fr);
 
     grid-template-areas:
@@ -1057,8 +1140,7 @@ article.yue section.home-section > .home-flow {
    Shared icons
    ---------------------------------------------------------- */
 
-.home-flow-icon,
-.home-flow-arrow {
+.home-flow-icon {
     display: block;
     flex-shrink: 0;
 
@@ -1205,13 +1287,10 @@ article.yue section.home-section > .home-flow {
    Connectors
    ---------------------------------------------------------- */
 
+/* The shared arrow (.diagram-arrow), filling the gap between the boxes */
 .home-flow-arrow {
-    justify-self: center;
-    width: 100%;
-    height: auto;
-    max-width: 2.5rem;
-    color: var(--flow-arrow);
-    stroke-width: 1.5;
+    justify-self: stretch;
+    width: auto;
 }
 
 
@@ -1236,9 +1315,9 @@ article.yue section.home-section > .home-flow {
     .home-flow-grid {
         grid-template-columns:
             minmax(0, 1fr)
-            1.5rem
+            2rem
             minmax(13rem, 1.3fr)
-            1.5rem
+            2rem
             minmax(0, 1fr);
 
         column-gap: 0.375rem;
@@ -1268,95 +1347,93 @@ article.yue section.home-section > .home-flow {
 
 
 /* ----------------------------------------------------------
-   Mobile / narrow documentation columns
+   Phones / narrow columns
 
-   Each stage becomes a vertical flow:
-   Input → Docker image → Output
+   The desktop layout turned on its side: two columns, training
+   on the left and inference on the right, each read top to
+   bottom (inputs, arrow, image, arrow, output). The algorithm
+   is one box across both columns, holding the two images.
    ---------------------------------------------------------- */
 
 @container home-flow (max-width: 620px) {
     .home-flow-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 
         grid-template-areas:
-            "heading"
-            "training-input"
-            "train-in"
-            "training-image"
-            "train-out"
-            "training-output"
-            "."
-            "inference-input"
-            "infer-in"
-            "inference-image"
-            "infer-out"
-            "inference-output";
+            "training-input   inference-input"
+            "train-in         infer-in"
+            "heading          heading"
+            "training-image   inference-image"
+            "train-out        infer-out"
+            "training-output  inference-output";
 
-        gap: 0.75rem;
+        /* Inputs sit at the bottom of their row, so both arrows start at the
+           same height even though inference has two inputs */
+        align-items: end;
+        column-gap: 0.75rem;
+        row-gap: 0.75rem;
 
-        max-width: 24rem;
+        max-width: 26rem;
         margin-inline: auto;
-        padding: 0;
+        /* Side padding: the algorithm box extends into it */
+        padding: 0 0.75rem;
     }
 
-    /* A single boundary no longer makes sense when stacked. */
+    /* The algorithm box: across both columns, around its name and the two
+       images */
     .home-flow-boundary {
-        display: none;
+        grid-column: 1 / -1;
+        grid-row: 3 / 5;
+        margin: -0.25rem -0.75rem -0.75rem;
     }
 
     .home-flow-heading {
-        margin-bottom: 0.75rem;
+        padding-top: 0.5rem;
     }
 
-    .home-flow-heading-title {
-        font-size: 0.9375rem;
-    }
-
-    .home-flow-heading-subtitle {
-        font-size: 0.8125rem;
-    }
-
+    /* Captions above their boxes, in the normal flow */
     .home-flow-caption {
         position: static;
-        text-align: center;
     }
 
-    /* Space between the training flow and the inference flow */
-    .home-flow-inference-input {
-        margin-top: 1.75rem;
+    /* Outputs start at the top of their row, so the two captions line up */
+    .home-flow-training-output,
+    .home-flow-inference-output {
+        align-self: start;
     }
 
-    .home-flow-item {
-        justify-content: center;
-        min-height: 2.875rem;
-        padding: 0.75rem;
-        font-size: 0.875rem;
+    .home-flow-item,
+    .home-flow-image {
+        gap: 0.4rem;
+        min-height: 2.75rem;
+        padding: 0.55rem 0.6rem;
+        font-size: 0.8125rem;
     }
 
     .home-flow-image {
-        gap: 0.5rem;
-
-        min-height: 2.875rem;
+        align-self: stretch;
         margin: 0;
-        padding: 0.75rem;
-
-        border: 1px dashed var(--flow-accent-line);
-        background: var(--flow-accent-bg);
     }
-
 
     .home-flow-image-title {
-        font-size: 0.875rem;
-    }
-
-    .home-flow-image-description {
         font-size: 0.8125rem;
     }
 
+    /* Arrows point down */
+    /* Pointing down, at a fixed length */
     .home-flow-arrow {
-        width: 1.75rem;
-        height: 1.75rem;
+        justify-self: center;
+        width: 1.5rem;
+        margin: 0.4375rem 0;
         transform: rotate(90deg);
+    }
+}
+
+/* The smallest phones: no icons in the two image boxes, so their names stay
+   on one line */
+@container home-flow (max-width: 300px) {
+    .home-flow-image > .home-flow-icon {
+        display: none;
     }
 }
 
