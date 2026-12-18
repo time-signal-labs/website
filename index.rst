@@ -99,11 +99,7 @@ Algorithms and training
 
 .. rst-class:: home-section-text
 
-Each algorithm implements an anomaly detection method from published research. Training is semi-supervised and does not require labelled anomalies.
-
-.. rst-class:: home-section-text
-
-Each algorithm is distributed as an Amazon SageMaker AI algorithm, with prebuilt Docker images for training and inference.
+Each algorithm implements an anomaly detection method from published research and is distributed as an Amazon SageMaker AI algorithm, with prebuilt Docker images for training and inference. Training is semi-supervised and does not require labelled anomalies.
 
 .. rst-class:: home-section home-section-split
 
