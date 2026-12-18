@@ -543,22 +543,9 @@ article.yue section.hero .hero-top > .hero-chart {
     border-top: 2px solid var(--hc-series);
 }
 
-/* Line with a dot in the middle */
+/* Purple line, as the anomalies are drawn in the chart */
 .hero-chart-legend .hc-key-anomalies {
-    position: relative;
     border-top: 2.4px solid var(--hc-anomaly);
-}
-
-.hero-chart-legend .hc-key-anomalies::after {
-    content: "";
-    position: absolute;
-    top: -4.5px;
-    left: 50%;
-    width: 7px;
-    height: 7px;
-    transform: translateX(-50%);
-    background: var(--hc-anomaly);
-    border-radius: 50%;
 }
 
 /* On phones the drawing is less than half its desktop size: thicker lines and
