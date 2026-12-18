@@ -1069,15 +1069,24 @@ article.yue section.home-section > .home-flow {
    ---------------------------------------------------------- */
 
 .home-flow-boundary {
+    /* Drawn behind its rows without being part of the layout: positioned
+       absolutely inside the grid area it names, so it takes its size from
+       those rows and can never change their height. (As a normal grid item
+       spanning two rows, Safari gave it a height of its own and stretched
+       the rows.) */
+    position: absolute;
     grid-column: 1 / -1;
     grid-row: 3 / 5;
-
-    align-self: stretch;
-    position: relative;
     z-index: -1;
 
-    /* The same distance (0.5rem) from the arrows above and below it */
-    margin: -0.25rem -0.75rem;
+    /* How far it extends beyond its rows: 0.25rem above and below, which
+       leaves the same distance (0.5rem) to the arrows on both sides, and
+       0.75rem to the sides */
+    top: -0.25rem;
+    bottom: -0.25rem;
+    left: -0.75rem;
+    right: -0.75rem;
+    box-sizing: border-box;
     border: 1px dashed var(--flow-accent-line);
     border-radius: 14px;
     background: var(--flow-accent-bg);
@@ -1321,10 +1330,16 @@ article.yue section.home-section > .home-flow {
     }
 
     .home-flow-boundary {
-        grid-column: 3;
+        /* The middle column only. Both the start and the end line are
+           given: an absolutely positioned box with no end line would run to
+           the edge of the diagram. */
+        grid-column: 3 / 4;
         /* From the training row down: the name sits above the box */
         grid-row: 2 / -1;
-        margin: -1rem 0 -1.25rem;
+        top: -1rem;
+        bottom: -1.25rem;
+        left: 0;
+        right: 0;
     }
 
     .home-flow-heading {
