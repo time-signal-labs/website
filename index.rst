@@ -62,7 +62,7 @@ Unsupervised machine learning algorithms for detecting anomalies in time series 
      <span class="hero-chart-label hero-chart-label-spike" aria-hidden="true">Sudden spike</span>
      <span class="hero-chart-label hero-chart-label-cycle" aria-hidden="true">Missing cycle</span>
      </span>
-     <p class="hero-chart-legend" aria-hidden="true"><span class="hc-item"><span class="hc-key hc-key-line"></span>Time series</span><span class="hc-item"><span class="hc-key hc-key-expected"></span>Expected behavior</span><span class="hc-item"><span class="hc-key hc-key-anomalies"></span>Detected anomalies</span></p>
+     <p class="hero-chart-legend" aria-hidden="true"><span class="hc-item"><span class="hc-key hc-key-line"></span>Time series</span><span class="hc-item"><span class="hc-key hc-key-anomalies"></span>Detected anomalies</span></p>
    </div>
 
 .. The three steps to use the software, in three columns under the title.

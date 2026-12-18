@@ -543,10 +543,6 @@ article.yue section.hero .hero-top > .hero-chart {
     border-top: 2px solid var(--hc-series);
 }
 
-.hero-chart-legend .hc-key-expected {
-    border-top: 2px dashed var(--hc-expected);
-}
-
 /* Line with a dot in the middle */
 .hero-chart-legend .hc-key-anomalies {
     position: relative;
