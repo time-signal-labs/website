@@ -102,6 +102,204 @@ Algorithms and training
 The algorithms implement anomaly detection methods from published research.
 They are distributed as Amazon SageMaker AI algorithms, with prebuilt Docker images for training and inference.
 
+.. Diagram: what an algorithm is made of, as a flow. Two rows (training and
+   inference), each reading left to right: labelled inputs, an arrow, the
+   image, an arrow, the labelled output. The tinted dashed box around the two
+   images is the algorithm.
+
+.. raw:: html
+
+   <div class="home-flow">
+     <!-- Reusable SVG icons: Lucide (lucide.dev) database, box, package, table and activity -->
+     <svg
+       class="home-flow-symbols"
+       xmlns="http://www.w3.org/2000/svg"
+       aria-hidden="true"
+     >
+       <symbol id="flow-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5" rx="9" ry="3" />
+      <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+      <path d="M3 12A9 3 0 0 0 21 12" />
+       </symbol>
+
+       <symbol id="flow-box" viewBox="0 0 24 24">
+      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+      <path d="m3.3 7 8.7 5 8.7-5" />
+      <path d="M12 22V12" />
+       </symbol>
+
+       <symbol id="flow-artifact" viewBox="0 0 24 24">
+      <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+      <path d="M12 22V12" />
+      <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+      <path d="m7.5 4.27 9 5.15" />
+       </symbol>
+
+       <symbol id="flow-data" viewBox="0 0 24 24">
+      <path d="M12 3v18" />
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M3 9h18" />
+      <path d="M3 15h18" />
+       </symbol>
+
+       <symbol id="flow-anomaly" viewBox="0 0 24 24">
+      <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+       </symbol>
+
+       <symbol id="flow-arrow" viewBox="0 0 32 16">
+         <path d="M1 8h29M24 2l6 6-6 6" />
+       </symbol>
+     </svg>
+
+     <div
+       class="home-flow-grid"
+       role="img"
+       aria-label="An Amazon SageMaker AI algorithm uses two prebuilt Docker images. The training image takes training data and produces model artifacts. The inference image uses those model artifacts and new data to detect anomalies."
+     >
+       <!-- Algorithm boundary -->
+       <div class="home-flow-boundary" aria-hidden="true"></div>
+
+       <!-- Algorithm heading -->
+       <div class="home-flow-heading" aria-hidden="true">
+         <span class="home-flow-heading-title">
+           Amazon SageMaker AI algorithm
+         </span>
+       </div>
+
+       <!-- Training: input -->
+       <div
+         class="home-flow-io home-flow-training-input"
+         aria-hidden="true"
+       >
+         <span class="home-flow-caption">Input</span>
+
+         <div class="home-flow-item">
+           <svg class="home-flow-icon">
+             <use href="#flow-database" />
+           </svg>
+           <span>Training data</span>
+         </div>
+       </div>
+
+       <svg
+         class="home-flow-arrow home-flow-training-arrow-in"
+         viewBox="0 0 32 16"
+         aria-hidden="true"
+       >
+         <use href="#flow-arrow" />
+       </svg>
+
+       <!-- Training: Docker image -->
+       <div
+         class="home-flow-image home-flow-training-image"
+         aria-hidden="true"
+       >
+         <svg class="home-flow-icon">
+           <use href="#flow-box" />
+         </svg>
+
+         <div class="home-flow-image-content">
+           <span class="home-flow-image-title">
+             Training image
+           </span>
+         </div>
+       </div>
+
+       <svg
+         class="home-flow-arrow home-flow-training-arrow-out"
+         viewBox="0 0 32 16"
+         aria-hidden="true"
+       >
+         <use href="#flow-arrow" />
+       </svg>
+
+       <!-- Training: output -->
+       <div
+         class="home-flow-io home-flow-training-output"
+         aria-hidden="true"
+       >
+         <span class="home-flow-caption">Output</span>
+
+         <div class="home-flow-item home-flow-artifact">
+           <svg class="home-flow-icon">
+             <use href="#flow-artifact" />
+           </svg>
+           <span>Model artifacts</span>
+         </div>
+       </div>
+
+
+       <!-- Inference: inputs -->
+       <div
+         class="home-flow-io home-flow-inference-input"
+         aria-hidden="true"
+       >
+         <span class="home-flow-caption">Inputs</span>
+
+         <div class="home-flow-item home-flow-artifact">
+           <svg class="home-flow-icon">
+             <use href="#flow-artifact" />
+           </svg>
+           <span>Model artifacts</span>
+         </div>
+
+         <div class="home-flow-item">
+           <svg class="home-flow-icon">
+             <use href="#flow-data" />
+           </svg>
+           <span>New data</span>
+         </div>
+       </div>
+
+       <svg
+         class="home-flow-arrow home-flow-inference-arrow-in"
+         viewBox="0 0 32 16"
+         aria-hidden="true"
+       >
+         <use href="#flow-arrow" />
+       </svg>
+
+       <!-- Inference: Docker image -->
+       <div
+         class="home-flow-image home-flow-inference-image"
+         aria-hidden="true"
+       >
+         <svg class="home-flow-icon">
+           <use href="#flow-box" />
+         </svg>
+
+         <div class="home-flow-image-content">
+           <span class="home-flow-image-title">
+             Inference image
+           </span>
+         </div>
+       </div>
+
+       <svg
+         class="home-flow-arrow home-flow-inference-arrow-out"
+         viewBox="0 0 32 16"
+         aria-hidden="true"
+       >
+         <use href="#flow-arrow" />
+       </svg>
+
+       <!-- Inference: output -->
+       <div
+         class="home-flow-io home-flow-inference-output"
+         aria-hidden="true"
+       >
+         <span class="home-flow-caption">Output</span>
+
+         <div class="home-flow-item">
+           <svg class="home-flow-icon">
+             <use href="#flow-anomaly" />
+           </svg>
+           <span>Detected anomalies</span>
+         </div>
+       </div>
+     </div>
+   </div>
+
 .. rst-class:: home-section home-section-split
 
 Data and security
