@@ -1245,8 +1245,14 @@ article.yue section.home-section > .home-flow {
     color: var(--flow-accent);
 }
 
+/* The image's name: never shrunk and always on one line. If it may shrink,
+   Safari sizes the row as though the name were broken into one letter per
+   line (the theme lets words break anywhere), which made the two image boxes
+   several times too tall on iPhone. */
 .home-flow-image-content {
-    min-width: 0;
+    flex: none;
+    white-space: nowrap;
+    overflow-wrap: normal;
 }
 
 .home-flow-image-title {
