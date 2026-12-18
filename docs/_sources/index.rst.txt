@@ -99,7 +99,7 @@ Algorithms and training
 
 .. rst-class:: home-section-text
 
-Each algorithm implements an anomaly detection method from published research. Training is semi-supervised and does not require labelled anomalies in the training data.
+Each algorithm implements an anomaly detection method from published research. Training is semi-supervised and does not require labelled anomalies.
 
 .. rst-class:: home-section-text
 
