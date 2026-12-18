@@ -75,9 +75,9 @@ How it works
 .. raw:: html
 
    <ol class="home-steps">
-     <li><span class="home-step-number" aria-hidden="true">01</span><h3>Select an algorithm</h3>
+     <li><span class="home-step-number" aria-hidden="true">01</span><h3>Subscribe to an algorithm</h3>
          <p>
-         Select an algorithm and subscribe on AWS Marketplace.
+         Subscribe on AWS Marketplace.
       </p>
      </li>
      <li><span class="home-step-number" aria-hidden="true">02</span><h3>Train a model</h3>
@@ -100,7 +100,10 @@ Algorithms and training
 .. rst-class:: home-section-text
 
 Each algorithm implements an anomaly detection method from published research. Training is semi-supervised and does not require labelled anomalies in the training data.
-Each algorithm is distributed as two Docker images for Amazon SageMaker AI, one for training and one for inference.
+
+.. rst-class:: home-section-text
+
+Each algorithm is distributed as an Amazon SageMaker AI algorithm, with prebuilt Docker images for training and inference.
 
 .. rst-class:: home-section home-section-split
 
@@ -175,6 +178,12 @@ Each algorithm has its own repository on `GitHub <https://github.com/time-signal
 .. rst-class:: home-section-text
 
 For technical support, contact `support@timesignallabs.com <mailto:support@timesignallabs.com>`_.
+
+.. A line break inside a paragraph: write |br| where the new line starts.
+
+.. |br| raw:: html
+
+   <br>
 
 .. toctree::
     :hidden:
