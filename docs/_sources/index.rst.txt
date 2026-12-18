@@ -9,7 +9,7 @@ Anomaly detection algorithms *for time series data*
 
 .. rst-class:: hero-sub
 
-Available on AWS Marketplace for Amazon SageMaker.
+Available on AWS Marketplace for Amazon SageMaker
 
 .. raw:: html
 
