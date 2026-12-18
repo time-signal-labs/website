@@ -9,7 +9,7 @@ Anomaly detection algorithms *for time series data*
 
 .. rst-class:: hero-sub
 
-Available on AWS Marketplace for Amazon SageMaker
+Available on AWS Marketplace for Amazon SageMaker AI
 
 .. raw:: html
 
@@ -82,7 +82,7 @@ How it works
      </li>
      <li><span class="home-step-number" aria-hidden="true">02</span><h3>Train a model</h3>
          <p>
-            Train a model on your historical time series data using Amazon SageMaker.
+            Train a model on your historical time series data using Amazon SageMaker AI.
          </p>
       </li>
      <li><span class="home-step-number" aria-hidden="true">03</span><h3>Detect anomalies</h3>
@@ -100,7 +100,7 @@ Algorithms and training
 .. rst-class:: home-section-text
 
 Each algorithm implements an anomaly detection method from published research. Training is semi-supervised and does not require labelled anomalies in the training data.
-Each algorithm is distributed as two Docker images for Amazon SageMaker, one for training and one for inference.
+Each algorithm is distributed as two Docker images for Amazon SageMaker AI, one for training and one for inference.
 
 .. rst-class:: home-section home-section-split
 
@@ -109,14 +109,14 @@ Data and security
 
 .. rst-class:: home-section-text
 
-Training and inference run on Amazon SageMaker instances in your own AWS account, with network isolation enabled. The training data, the model artifacts and the inference outputs are stored in Amazon S3 within the same account.
+Training and inference run on Amazon SageMaker AI instances in your own AWS account, with network isolation enabled. The training data, the model artifacts and the inference outputs are stored in Amazon S3 within the same account.
 
 .. Diagram: everything runs and is stored inside the customer's AWS account.
    Built from HTML boxes, not an image, so its text stays readable on phones.
 
 .. raw:: html
 
-   <div class="home-diagram" role="img" aria-label="Diagram: inside your AWS account, Amazon SageMaker runs training and inference with network isolation enabled, and Amazon S3 stores the training data, the model artifacts and the inference outputs. Data moves only between the two.">
+   <div class="home-diagram" role="img" aria-label="Diagram: inside your AWS account, Amazon SageMaker AI runs training and inference with network isolation enabled, and Amazon S3 stores the training data, the model artifacts and the inference outputs. Data moves only between the two.">
      <span class="home-diagram-label" aria-hidden="true">Your AWS account</span>
      <div class="home-diagram-group" aria-hidden="true">
        <span class="home-diagram-title">Amazon S3</span>
@@ -126,7 +126,7 @@ Training and inference run on Amazon SageMaker instances in your own AWS account
      </div>
      <svg class="home-diagram-sign home-diagram-sign-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
      <div class="home-diagram-group" aria-hidden="true">
-       <span class="home-diagram-title">Amazon SageMaker</span>
+       <span class="home-diagram-title">Amazon SageMaker AI</span>
        <span class="home-diagram-item">Training</span>
        <span class="home-diagram-item">Inference</span>
        <span class="home-diagram-note">Network isolation enabled</span>
@@ -140,13 +140,13 @@ Pricing and billing
 
 .. rst-class:: home-section-text
 
-Training and inference are billed per instance hour through AWS Marketplace. Software charges appear on your AWS bill, in addition to the cost of Amazon SageMaker instances.
+Training and inference are billed per instance hour through AWS Marketplace. Software charges appear on your AWS bill, in addition to the cost of Amazon SageMaker AI instances.
 
 .. Diagram: the two kinds of charges on the customer's AWS bill.
 
 .. raw:: html
 
-   <div class="home-diagram" role="img" aria-label="Diagram: your AWS bill has two parts. The software charges, for the training and inference images, come through AWS Marketplace. The infrastructure charges, for the training and inference instances, come from Amazon SageMaker.">
+   <div class="home-diagram" role="img" aria-label="Diagram: your AWS bill has two parts. The software charges, for the training and inference images, come through AWS Marketplace. The infrastructure charges, for the training and inference instances, come from Amazon SageMaker AI.">
      <span class="home-diagram-label" aria-hidden="true">Your AWS bill</span>
      <div class="home-diagram-group" aria-hidden="true">
        <span class="home-diagram-title">AWS Marketplace</span>
@@ -156,7 +156,7 @@ Training and inference are billed per instance hour through AWS Marketplace. Sof
      </div>
      <svg class="home-diagram-sign" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
      <div class="home-diagram-group" aria-hidden="true">
-       <span class="home-diagram-title">Amazon SageMaker</span>
+       <span class="home-diagram-title">Amazon SageMaker AI</span>
        <span class="home-diagram-item">Training instances</span>
        <span class="home-diagram-item">Inference instances</span>
        <span class="home-diagram-note">Infrastructure charges</span>
@@ -170,7 +170,7 @@ Resources and support
 
 .. rst-class:: home-section-text
 
-Each algorithm has its own repository on `GitHub <https://github.com/time-signal-labs>`_, containing a sample dataset and a Jupyter notebook that demonstrates how to train a model and run inference using the Amazon SageMaker SDK.
+Each algorithm has its own repository on `GitHub <https://github.com/time-signal-labs>`_, containing a sample dataset and a Jupyter notebook that demonstrates how to train a model and run inference using the SageMaker Python SDK.
 
 .. rst-class:: home-section-text
 

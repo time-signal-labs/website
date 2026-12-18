@@ -77,6 +77,7 @@ def _wrap_hero_top(app, pagename, templatename, context, doctree):
     heading = re.sub(r'<[^>]+>', '', context.get('title') or '').strip()
     if heading:
         context['home_title'] = f'{project} | {heading}'
+        context['home_heading'] = heading
 
     body = context.get('body')
     if not body:
