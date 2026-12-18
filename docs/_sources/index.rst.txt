@@ -82,7 +82,7 @@ How it works
      </li>
      <li><span class="home-step-number" aria-hidden="true">02</span><h3>Train a model</h3>
          <p>
-            Train a model on your historical time series data using Amazon SageMaker AI.
+            Train a model on your historical data using Amazon SageMaker AI.
          </p>
       </li>
      <li><span class="home-step-number" aria-hidden="true">03</span><h3>Detect anomalies</h3>
