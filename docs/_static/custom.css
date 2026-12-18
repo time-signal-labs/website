@@ -1384,7 +1384,8 @@ article.yue section.home-section > .home-flow {
     .home-flow-boundary {
         grid-column: 1 / -1;
         grid-row: 3 / 5;
-        margin: -0.25rem -0.75rem -0.75rem;
+        /* The same distance (0.5rem) from the arrows above and below it */
+        margin: -0.25rem -0.75rem;
     }
 
     .home-flow-heading {
@@ -1412,7 +1413,8 @@ article.yue section.home-section > .home-flow {
 
     .home-flow-image {
         align-self: stretch;
-        margin: 0;
+        /* Space between the images and the bottom edge of the box */
+        margin: 0 0 0.5rem;
     }
 
     .home-flow-image-title {
