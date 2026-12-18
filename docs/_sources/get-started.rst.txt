@@ -24,7 +24,9 @@ You then train it on your data in Amazon S3. The trained model is saved to your 
    # Training
    estimator.fit({"training": "s3://<bucket>/train/"})
 
-After training has completed, there are two inference options. Batch inference makes predictions for a dataset stored in S3 and writes the results back to S3. It supports requests up to 100 MB, and each request can take up to 1 hour to process.
+After training has completed, there are two inference options.
+
+Batch inference makes predictions for a dataset stored in S3 and writes the results back to S3.
 
 .. code-block:: python
 
@@ -38,7 +40,7 @@ After training has completed, there are two inference options. Batch inference m
        content_type="<content-type>",
    )
 
-Real-time inference deploys the model to an endpoint, an API that you can invoke with the data. Each request can be up to 25 MB, and must be processed within 60 seconds.
+Real-time inference deploys the model to an endpoint, an API that you can invoke with the data.
 
 .. code-block:: python
 
