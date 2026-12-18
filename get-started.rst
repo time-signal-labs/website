@@ -25,7 +25,6 @@ You then train it on your data in Amazon S3. The trained model is saved to your 
    estimator.fit({"training": "s3://<bucket>/train/"})
 
 After training has completed, there are two inference options.
-
 Batch inference makes predictions for a dataset stored in S3 and writes the results back to S3.
 
 .. code-block:: python

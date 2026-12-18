@@ -78,8 +78,8 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="2"><span class="n">estimator</span><span class="o">.</span><span class="n">fit</span><span class="p">({</span><span class="s2">&quot;training&quot;</span><span class="p">:</span> <span class="s2">&quot;s3://&lt;bucket&gt;/train/&quot;</span><span class="p">})</span>
 </span></pre></div>
 </div>
-<p>After training has completed, there are two inference options.</p>
-<p>Batch inference makes predictions for a dataset stored in S3 and writes the results back to S3.</p>
+<p>After training has completed, there are two inference options.
+Batch inference makes predictions for a dataset stored in S3 and writes the results back to S3.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Batch inference</span>
 </span><span data-line="2"><span class="n">transformer</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">transformer</span><span class="p">(</span>
 </span><span data-line="3">    <span class="n">instance_count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
