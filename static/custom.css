@@ -670,7 +670,9 @@ article.yue section.home-section:nth-of-type(even) {
    phones */
 article.yue section.home-section-split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 42rem);
+    /* The title column never gets narrower than 18rem: on mid-sized screens
+       the text column shrinks instead, so the title stays readable */
+    grid-template-columns: minmax(18rem, 1fr) minmax(0, 42rem);
     column-gap: 4rem;
     align-items: baseline;
 }
@@ -874,9 +876,15 @@ article.yue section.home-section-split > p.home-section-text + p.home-section-te
     margin-top: 1.7em;
 }
 
-@media (max-width: 720px) {
+/* Below 900px there isn't room for two columns: the title goes above the
+   text */
+@media (max-width: 900px) {
     article.yue section.home-section-split {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    article.yue section.home-section > .home-diagram {
+        grid-column: 1;
     }
 
     article.yue section.home-section-split > p.home-section-text {

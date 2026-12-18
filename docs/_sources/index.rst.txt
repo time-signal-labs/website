@@ -146,13 +146,13 @@ Training and inference are billed per instance hour through AWS Marketplace. Sof
 
 .. raw:: html
 
-   <div class="home-diagram" role="img" aria-label="Diagram: your AWS bill has two parts. The software charges, for the training and inference images, come through AWS Marketplace per instance hour. The infrastructure charges, for the training and inference instances, come from Amazon SageMaker.">
+   <div class="home-diagram" role="img" aria-label="Diagram: your AWS bill has two parts. The software charges, for the training and inference images, come through AWS Marketplace. The infrastructure charges, for the training and inference instances, come from Amazon SageMaker.">
      <span class="home-diagram-label" aria-hidden="true">Your AWS bill</span>
      <div class="home-diagram-group" aria-hidden="true">
        <span class="home-diagram-title">AWS Marketplace</span>
        <span class="home-diagram-item">Training image</span>
        <span class="home-diagram-item">Inference image</span>
-       <span class="home-diagram-note">Software charges, per instance hour</span>
+       <span class="home-diagram-note">Software charges</span>
      </div>
      <svg class="home-diagram-sign" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
      <div class="home-diagram-group" aria-hidden="true">
