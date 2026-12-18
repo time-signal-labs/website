@@ -9,7 +9,7 @@ Anomaly detection algorithms *for time series data*
 
 .. rst-class:: hero-sub
 
-Unsupervised machine learning algorithms for detecting anomalies in time series data, available on AWS Marketplace for Amazon SageMaker.
+Available on AWS Marketplace for Amazon SageMaker.
 
 .. raw:: html
 
@@ -99,7 +99,7 @@ Algorithms and training
 
 .. rst-class:: home-section-text
 
-Each algorithm implements an anomaly detection method from published research. Training is unsupervised and does not require labelled anomalies in the training data.
+Each algorithm implements an anomaly detection method from published research. Training is semi-supervised and does not require labelled anomalies in the training data.
 Each algorithm is distributed as two Docker images for Amazon SageMaker, one for training and one for inference.
 
 .. rst-class:: home-section home-section-split
