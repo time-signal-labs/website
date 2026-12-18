@@ -77,7 +77,7 @@ How it works
    <ol class="home-steps">
      <li><span class="home-step-number" aria-hidden="true">01</span><h3>Subscribe to an algorithm</h3>
          <p>
-         Subscribe on AWS Marketplace.
+         Subscribe to an algorithm on AWS Marketplace.
       </p>
      </li>
      <li><span class="home-step-number" aria-hidden="true">02</span><h3>Train a model</h3>
