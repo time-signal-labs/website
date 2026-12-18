@@ -1036,13 +1036,15 @@ article.yue section.home-section > .home-flow {
     /* Inputs sit at the bottom of their row, so both arrows start at the
        same height even though inference has two inputs */
     align-items: end;
-    column-gap: 0.75rem;
+    column-gap: 0.5rem;
     row-gap: 0.75rem;
 
     max-width: 26rem;
     margin-inline: auto;
-    /* Side padding: the algorithm box extends into it */
-    padding: 0 0.75rem;
+    /* No side padding: the input and output boxes use the full width, so
+       their labels have as much room as possible. The algorithm box is the
+       same width, and the two images sit a little inside it. */
+    padding: 0;
 }
 
 
@@ -1080,12 +1082,12 @@ article.yue section.home-section > .home-flow {
     z-index: -1;
 
     /* How far it extends beyond its rows: 0.25rem above and below, which
-       leaves the same distance (0.5rem) to the arrows on both sides, and
-       0.75rem to the sides */
+       leaves the same distance (0.5rem) to the arrows on both sides. It is
+       as wide as the diagram. */
     top: -0.25rem;
     bottom: -0.25rem;
-    left: -0.75rem;
-    right: -0.75rem;
+    left: 0;
+    right: 0;
     box-sizing: border-box;
     border: 1px dashed var(--flow-accent-line);
     border-radius: 14px;
@@ -1174,11 +1176,11 @@ article.yue section.home-section > .home-flow {
     display: flex;
     flex: none;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
 
     min-width: 0;
     min-height: 2.75rem;
-    padding: 0.55rem 0.6rem;
+    padding: 0.55rem 0.5rem;
 
     border: 1px solid transparent;
     border-radius: 8px;
@@ -1233,11 +1235,20 @@ article.yue section.home-section > .home-flow {
     min-height: 2.75rem;
     /* Space between the images and the bottom edge of the box */
     margin: 0 0 0.5rem;
-    padding: 0.55rem 0.6rem;
+    padding: 0.55rem 0.5rem;
 
     border: 1px solid var(--flow-line);
     border-radius: 8px;
     background: var(--flow-surface);
+}
+
+/* Space between each image and the side edge of the box */
+.home-flow-training-image {
+    margin-left: 0.5rem;
+}
+
+.home-flow-inference-image {
+    margin-right: 0.5rem;
 }
 
 /* The icon in an image box, in the accent colour */
