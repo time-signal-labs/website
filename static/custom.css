@@ -651,8 +651,18 @@ article.yue section.home-section {
     margin: 0;
     padding: 5rem 1.5rem;
     border-top: 1px solid var(--gray-a3);
-    background: var(--sy-c-background);
+    /* The section's background colour, also used by things drawn on top of
+       it (a diagram's label) */
+    --home-section-bg: var(--sy-c-background);
+    background: var(--home-section-bg);
     text-align: left;
+}
+
+/* Every second section has a lightly shaded background, to break up the row
+   of sections */
+article.yue section.home-section:nth-of-type(even) {
+    /* Halfway between the page background and the theme's lightest grey */
+    --home-section-bg: color-mix(in srgb, var(--gray-2) 50%, var(--sy-c-background));
 }
 
 /* Split section (Data and security): the title at the left margin, the text
@@ -750,9 +760,102 @@ article.yue ol.home-steps p {
     }
 }
 
+/* Section diagrams ("Data and security", "Pricing and billing"): a dashed
+   box with a label on its border, holding two boxes with a sign between them
+   (an arrow or a plus). Under the section's text, in the right column;
+   the two boxes stack on phones. Built from HTML so the text stays readable
+   at every width. */
+article.yue section.home-section > .home-diagram {
+    grid-column: 2;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 0;
+    padding: 2rem 1.5rem 1.5rem;
+    border: 1px dashed var(--accent-a8);
+    border-radius: 12px;
+}
+
+/* The label sitting on the dashed border */
+.home-diagram-label {
+    position: absolute;
+    top: 0;
+    left: 1.25rem;
+    transform: translateY(-50%);
+    padding: 0 0.5rem;
+    background: var(--home-section-bg);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--accent-a11);
+}
+
+.home-diagram-group {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+    border: 1px solid var(--gray-a4);
+    border-radius: 8px;
+    background: var(--sy-c-background);
+}
+
+.home-diagram-title {
+    margin-bottom: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--gray-12);
+}
+
+.home-diagram-item {
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    background: var(--gray-a3);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--gray-12);
+}
+
+.home-diagram-note {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--gray-11);
+}
+
+.home-diagram-sign {
+    color: var(--gray-10);
+}
+
+@media (max-width: 720px) {
+    article.yue section.home-section > .home-diagram {
+        grid-column: 1;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: stretch;
+        margin-top: 2rem;
+        padding: 1.75rem 1rem 1rem;
+    }
+
+    .home-diagram-sign {
+        justify-self: center;
+    }
+
+    /* The arrow points up and down between the stacked boxes */
+    .home-diagram-sign-arrow {
+        transform: rotate(90deg);
+    }
+}
+
 /* Links in a section's text (the support email): the heading colour,
    underlined, turning purple on hover */
 article.yue section.home-section > p.home-section-text a {
+    /* No second line from the theme's own link style */
+    border-bottom: 0;
     color: var(--gray-12);
     font-weight: 400;
     text-decoration: underline;
@@ -762,6 +865,13 @@ article.yue section.home-section > p.home-section-text a {
 
 article.yue section.home-section > p.home-section-text a:hover {
     color: var(--accent-a11);
+}
+
+/* A second paragraph in a section: in the same column as the first (the last
+   column of the grid), with an empty line's space above it */
+article.yue section.home-section-split > p.home-section-text + p.home-section-text {
+    grid-column: -2 / -1;
+    margin-top: 1.7em;
 }
 
 @media (max-width: 720px) {

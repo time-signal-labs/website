@@ -76,23 +76,31 @@ How it works
 
    <ol class="home-steps">
      <li><span class="home-step-number" aria-hidden="true">01</span><h3>Select an algorithm</h3>
-         <p>Subscribe to an algorithm on AWS Marketplace.</p>
+         <p>
+         Select an algorithm and subscribe on AWS Marketplace.
+      </p>
      </li>
      <li><span class="home-step-number" aria-hidden="true">02</span><h3>Train a model</h3>
-         <p>Train a model on your data in Amazon SageMaker. No anomaly labels are required.</p>
+         <p>
+            Train a model on your historical time series data using Amazon SageMaker.
+         </p>
       </li>
-     <li><span class="home-step-number" aria-hidden="true">03</span><h3>Detect anomalies</h3><p>
-      Use the trained model to identify unusual observations and unexpected patterns in new data.</p></li>
+     <li><span class="home-step-number" aria-hidden="true">03</span><h3>Detect anomalies</h3>
+         <p>
+         Use the trained model to identify unusual observations and unexpected patterns in new data.
+         </p>
+      </li>
    </ol>
 
 .. rst-class:: home-section home-section-split
 
 Algorithms and training
------------------------
+----------------------------------------
 
 .. rst-class:: home-section-text
 
-The algorithms implement anomaly detection methods from published research. Models are trained on your historical time series data without requiring labeled anomalies. Once trained, they identify unusual observations in new data.
+Each algorithm implements an anomaly detection method from published research. Training is unsupervised and does not require labelled anomalies in the training data.
+Each algorithm is distributed as two Docker images for Amazon SageMaker, one for training and one for inference.
 
 .. rst-class:: home-section home-section-split
 
@@ -103,6 +111,28 @@ Data and security
 
 Training and inference run on Amazon SageMaker instances in your own AWS account, with network isolation enabled. The training data, the model artifacts and the inference outputs are stored in Amazon S3 within the same account.
 
+.. Diagram: everything runs and is stored inside the customer's AWS account.
+   Built from HTML boxes, not an image, so its text stays readable on phones.
+
+.. raw:: html
+
+   <div class="home-diagram" role="img" aria-label="Diagram: inside your AWS account, Amazon SageMaker runs training and inference with network isolation enabled, and Amazon S3 stores the training data, the model artifacts and the inference outputs. Data moves only between the two.">
+     <span class="home-diagram-label" aria-hidden="true">Your AWS account</span>
+     <div class="home-diagram-group" aria-hidden="true">
+       <span class="home-diagram-title">Amazon S3</span>
+       <span class="home-diagram-item">Training data</span>
+       <span class="home-diagram-item">Model artifacts</span>
+       <span class="home-diagram-item">Inference outputs</span>
+     </div>
+     <svg class="home-diagram-sign home-diagram-sign-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+     <div class="home-diagram-group" aria-hidden="true">
+       <span class="home-diagram-title">Amazon SageMaker</span>
+       <span class="home-diagram-item">Training</span>
+       <span class="home-diagram-item">Inference</span>
+       <span class="home-diagram-note">Network isolation enabled</span>
+     </div>
+   </div>
+
 .. rst-class:: home-section home-section-split
 
 Pricing and billing
@@ -112,15 +142,39 @@ Pricing and billing
 
 Training and inference are billed per instance hour through AWS Marketplace. Software charges appear on your AWS bill, in addition to the cost of Amazon SageMaker instances.
 
+.. Diagram: the two kinds of charges on the customer's AWS bill.
+
+.. raw:: html
+
+   <div class="home-diagram" role="img" aria-label="Diagram: your AWS bill has two parts. The software charges, for the training and inference images, come through AWS Marketplace per instance hour. The infrastructure charges, for the training and inference instances, come from Amazon SageMaker.">
+     <span class="home-diagram-label" aria-hidden="true">Your AWS bill</span>
+     <div class="home-diagram-group" aria-hidden="true">
+       <span class="home-diagram-title">AWS Marketplace</span>
+       <span class="home-diagram-item">Training image</span>
+       <span class="home-diagram-item">Inference image</span>
+       <span class="home-diagram-note">Software charges, per instance hour</span>
+     </div>
+     <svg class="home-diagram-sign" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+     <div class="home-diagram-group" aria-hidden="true">
+       <span class="home-diagram-title">Amazon SageMaker</span>
+       <span class="home-diagram-item">Training instances</span>
+       <span class="home-diagram-item">Inference instances</span>
+       <span class="home-diagram-note">Infrastructure charges</span>
+     </div>
+   </div>
+
 .. rst-class:: home-section home-section-split
 
-Support
--------
+Resources and support
+-----------------------
 
 .. rst-class:: home-section-text
 
-For questions about the algorithms, contact `support@timesignallabs.com <mailto:support@timesignallabs.com>`_.
+Each algorithm has its own repository on `GitHub <https://github.com/time-signal-labs>`_, containing a sample dataset and a Jupyter notebook that demonstrates how to train a model and run inference using the Amazon SageMaker SDK.
 
+.. rst-class:: home-section-text
+
+For technical support, contact `support@timesignallabs.com <mailto:support@timesignallabs.com>`_.
 
 .. toctree::
     :hidden:
