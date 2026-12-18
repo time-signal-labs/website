@@ -710,15 +710,29 @@ article.yue section.home-section > p.home-section-text {
 article.yue section.home-section > ol.home-steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem 4rem;
+    gap: 2.5rem 3rem;
     margin: 3rem 0 0;
     padding: 0;
     list-style: none;
 }
 
+/* Each step sits under a thin line, with a short purple segment at its start
+   marking the step, so the three read as one sequence */
 article.yue ol.home-steps > li {
+    position: relative;
     margin: 0;
-    padding: 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--gray-a4);
+}
+
+article.yue ol.home-steps > li::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--accent-9);
 }
 
 article.yue ol.home-steps > li::marker {
@@ -736,10 +750,10 @@ article.yue ol.home-steps .home-step-number {
 }
 
 article.yue ol.home-steps h3 {
-    margin: 0 0 0.25rem;
-    font-size: var(--home-text-size);
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
     font-weight: 400;
-    line-height: 1.7;
+    line-height: 1.4;
     color: var(--gray-12);
 }
 
@@ -759,6 +773,11 @@ article.yue ol.home-steps p {
 
     article.yue ol.home-steps .home-step-number {
         margin-bottom: 0.25rem;
+    }
+
+    /* Smaller than the section title above (18px on phones) */
+    article.yue ol.home-steps h3 {
+        font-size: 1.0625rem;
     }
 }
 

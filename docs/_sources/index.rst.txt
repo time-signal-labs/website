@@ -87,7 +87,7 @@ How it works
       </li>
      <li><span class="home-step-number" aria-hidden="true">03</span><h3>Detect anomalies</h3>
          <p>
-         Use the trained model to identify unusual observations and unexpected patterns in new data.
+         Use the trained model to detect anomalies in new data.
          </p>
       </li>
    </ol>
