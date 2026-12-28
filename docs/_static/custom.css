@@ -693,6 +693,16 @@ article.yue section.home-section > h2 {
     article.yue section.home-section > h2 {
         font-weight: 400;
     }
+
+    /* On phones the two-line heading is only about 22px, so the sentence
+       under it is smaller than the body text (14px, not 16px) and sits
+       closer to the heading, to keep the proportions of the desktop page.
+       It wraps onto two lines of similar length. */
+    article.yue section.hero .hero-top > p.hero-sub {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        text-wrap: balance;
+    }
 }
 
 article.yue section.home-section > p.home-section-text {
