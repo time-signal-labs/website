@@ -1048,19 +1048,25 @@ article.yue section.home-section > h2 {
     }
 
     /* On phones the heading is as large as two lines allow. Its first line,
-       "Anomaly detection algorithms", is about 13.4 letter heights wide with
-       the letters set slightly closer together, so the size is the window's
-       width, less a 1rem margin on each side, divided by 13.5: about 25px on
-       a 375px phone. It stops growing at the size the desktop rule gives
-       just above 640px. */
+       "Anomaly detection algorithms", is in medium weight there, to stand
+       out at the smaller size; the grey second line stays regular. The first
+       line is about 13.6 letter heights wide with the letters set slightly
+       closer together, so the size is the window's width, less a 1rem margin
+       on each side, divided by 13.8: about 25px on a 375px phone. It stops
+       growing at the size the desktop rule gives just above 640px. */
     article.yue section.hero > .hero-top {
         padding-left: 1rem;
         padding-right: 1rem;
     }
 
     article.yue section.hero:first-of-type > .hero-top > h1 {
-        font-size: min(calc((100vw - 2rem) / 13.5), 2.4rem);
+        font-size: min(calc((100vw - 2rem) / 13.8), 2.4rem);
+        font-weight: 500;
         letter-spacing: -0.025em;
+    }
+
+    article.yue section.hero:first-of-type > .hero-top > h1 em {
+        font-weight: 400;
     }
 
     /* The sentence under the heading is smaller than the body text there
