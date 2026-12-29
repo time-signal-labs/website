@@ -124,7 +124,7 @@ Model training
 .. Summary of "Hyperparameters" and "Training" in the README of the paano-ad
    repository.
 
-The algorithm does not include a trained model. A model is trained on your data with an Amazon SageMaker AI training job. The training data should contain only normal data (i.e. without anomalies) and include at least 100 patches.
+The algorithm does not include a trained model. A model is trained on your data with an Amazon SageMaker AI training job. The training data should contain only normal observations (i.e. without anomalies) and include at least 100 patches.
 
 The training algorithm has four hyperparameters: ``patch_size``, ``batch_size``, ``learning_rate`` and ``iterations``. The patch size is the length of a patch in time steps, with a default of 96. It should span the shortest pattern that describes normal behavior, for example one full cycle of a periodic time series. The ranges and the defaults of the hyperparameters are listed in the `README <https://github.com/time-signal-labs/paano-ad#hyperparameters>`__ of the GitHub repository.
 
@@ -195,5 +195,5 @@ Limitations
 - For a multivariate time series, the score does not indicate which variables are anomalous. To identify the anomalies in each time series separately, train one model on each of them as a univariate time series.
 - A trained model can only be used on new observations of the time series it was trained on, with the same ``id`` values.
 - The training data is assumed to be normal. Patterns that are present in the training data are not reported as anomalies in new data.
-- Data with missing values, gaps or irregular timestamps is rejected, so it has to be cleaned before training and inference.
-- Hyperparameter tuning jobs are not supported, and training runs on a single instance.
+- Data with missing values, gaps or irregular timestamps is not accepted, and causes the training job or the inference request to fail.
+- Hyperparameter tuning jobs are not supported. Training runs on a single instance and, on a GPU instance, on a single GPU.
