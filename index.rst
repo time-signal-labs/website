@@ -353,4 +353,5 @@ For technical support, contact `support@timesignallabs.com <mailto:support@times
 .. toctree::
     :hidden:
 
+    algorithms
     get-started

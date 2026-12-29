@@ -221,6 +221,17 @@ body > .sy-page {
     margin-bottom: 0.75rem;
 }
 
+/* Fourth-level headings, such as the sample names under "Model output":
+   the size of the body text, in the heading colour and weight */
+.page h4 {
+    color: var(--page-heading) !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
 .page p,
 .page li {
     color: var(--page-text);
@@ -263,6 +274,348 @@ body > .sy-page {
     display: none;
 }
 
+
+/* Algorithm catalogue: the table on the Algorithms page (algorithms.rst) that
+   lists the algorithms and links to their pages. A list-table with the class
+   "algorithm-list": a header row, then one row per algorithm with its name
+   and one sentence about it, its method and its data. No outer border, header
+   fill or striped rows, unlike the theme's default table: small grey column
+   names, and a faint line between the rows. */
+.yue .table-wrapper:has(> table.algorithm-list) {
+    margin: 2rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--gray-a5);
+    border-radius: 0;
+    overflow-x: visible;
+}
+
+.yue table.algorithm-list {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.yue table.algorithm-list tr,
+.yue table.algorithm-list tbody tr.row-odd {
+    border: 0;
+    background: none;
+}
+
+.yue table.algorithm-list th,
+.yue table.algorithm-list td {
+    padding: 1rem 1.5rem 1rem 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    vertical-align: baseline;
+}
+
+.yue table.algorithm-list th:last-child,
+.yue table.algorithm-list td:last-child {
+    padding-right: 0;
+}
+
+/* Column names: small grey capitals, as the row labels of the diagrams */
+.yue table.algorithm-list thead th {
+    padding-top: 0;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--gray-a5);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-11);
+}
+
+.yue table.algorithm-list tbody tr + tr > td {
+    border-top: 1px solid var(--gray-a3);
+}
+
+.yue table.algorithm-list td {
+    color: var(--gray-11);
+}
+
+.yue table.algorithm-list td > p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+
+/* The name of the algorithm: the link to its page, in the heading colour,
+   with an underline in the accent colour */
+.yue table.algorithm-list td:first-child > p:first-child a {
+    color: var(--page-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-9);
+    text-underline-offset: 0.2em;
+    /* Not the theme's own underline for links in tables, a bottom border */
+    border-bottom: 0;
+}
+
+.yue table.algorithm-list td:first-child > p:first-child a:hover {
+    color: var(--accent-a11);
+}
+
+/* The sentence under the name */
+.yue table.algorithm-list td:first-child > p + p {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+}
+
+/* Phones: one column. The column names are hidden, and the method and the
+   data go under the sentence, each with its name in front. */
+@media (max-width: 640px) {
+    .yue table.algorithm-list,
+    .yue table.algorithm-list tbody,
+    .yue table.algorithm-list tr,
+    .yue table.algorithm-list td {
+        display: block;
+        width: auto;
+    }
+
+    .yue table.algorithm-list colgroup,
+    .yue table.algorithm-list thead {
+        display: none;
+    }
+
+    .yue .table-wrapper:has(> table.algorithm-list) {
+        border-top: 1px solid var(--gray-a5);
+    }
+
+    .yue table.algorithm-list tbody tr {
+        padding: 1rem 0;
+    }
+
+    .yue table.algorithm-list tbody tr + tr {
+        border-top: 1px solid var(--gray-a3);
+    }
+
+    .yue table.algorithm-list td,
+    .yue table.algorithm-list tbody tr + tr > td {
+        padding: 0;
+        border-top: 0;
+    }
+
+    .yue table.algorithm-list td + td {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+    }
+
+    .yue table.algorithm-list td:first-child {
+        margin-bottom: 0.5rem;
+    }
+
+    .yue table.algorithm-list td:nth-child(2) > p::before {
+        content: "Method: ";
+    }
+
+    .yue table.algorithm-list td:nth-child(3) > p::before {
+        content: "Data: ";
+    }
+}
+
+/* Link back to the Algorithms page, above the title of an algorithm's page:
+   small, in secondary grey, with an arrow in front */
+.page p.page-back {
+    margin: 0 0 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.page p.page-back a:not(.headerlink) {
+    color: var(--gray-11);
+    font-weight: 400;
+    text-decoration: none;
+    border-bottom: 0;
+}
+
+.page p.page-back a:not(.headerlink)::before {
+    content: "\2190\00a0";
+}
+
+.page p.page-back a:not(.headerlink):hover {
+    color: var(--accent-a11);
+}
+
+/* Algorithm pages (paano-ad.rst and the like). Each has a facts table, a
+   description with a diagram, the input format, and the output format with
+   sample charts.
+
+   Facts table: a list-table with the class "model-facts" and two columns,
+   field and value. No outer border, header fill or striped rows, unlike the
+   theme's default table: a line above and below the table and a fainter line
+   between the rows. Colours come from the Radix grey scale, so the table
+   also works in dark mode. */
+.yue .table-wrapper:has(> table.model-facts) {
+    margin: 1.5rem 0 2rem;
+    border: 0;
+    border-top: 1px solid var(--gray-a5);
+    border-bottom: 1px solid var(--gray-a5);
+    border-radius: 0;
+    overflow-x: visible;
+}
+
+.yue table.model-facts {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.yue table.model-facts tbody tr,
+.yue table.model-facts tbody tr.row-odd {
+    border: 0;
+    background: none;
+}
+
+.yue table.model-facts th,
+.yue table.model-facts td {
+    padding: 0.625rem 1.5rem 0.625rem 0;
+    border: 0;
+    border-top: 1px solid var(--gray-a3);
+    background: none;
+    text-align: left;
+    vertical-align: baseline;
+    overflow-wrap: break-word;
+}
+
+.yue table.model-facts tr:first-child > * {
+    border-top: 0;
+}
+
+.yue table.model-facts td {
+    padding-right: 0;
+    color: var(--page-text);
+}
+
+/* Field: the first column, in secondary grey */
+.yue table.model-facts th {
+    color: var(--gray-11);
+    font-weight: 400;
+}
+
+.yue table.model-facts th > p,
+.yue table.model-facts td > p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+
+/* Phones: the field column is as wide as its longest name, so names such as
+   "Framework" stay on one line */
+@media (max-width: 640px) {
+    .yue table.model-facts {
+        table-layout: auto;
+    }
+
+    .yue table.model-facts th {
+        padding-right: 1rem;
+        white-space: nowrap;
+    }
+}
+
+/* Model diagram: an inline SVG with one layout at every width. It fills the
+   text column and scales with it, so on phones the whole diagram shrinks to
+   fit and its text is smaller than on desktop. Same colours, type and
+   arrows as the diagrams on the home page, taken from the theme's variables,
+   so it follows light and dark mode. */
+.page .model-diagram {
+    margin: 1.5rem 0 2rem;
+}
+
+.model-diagram-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.model-diagram-svg text {
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+/* Row labels: Training, Inference */
+.model-diagram-svg .md-caption {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    fill: var(--gray-11);
+    text-anchor: start;
+}
+
+/* Grey boxes: data and steps */
+.model-diagram-svg .md-item {
+    fill: var(--gray-a3);
+}
+
+/* Tinted boxes: what training produces and saves in the model artifacts */
+.model-diagram-svg .md-artifact {
+    fill: var(--accent-a3);
+    stroke: var(--accent-a6);
+    stroke-width: 1;
+}
+
+.model-diagram-svg .md-title {
+    font-size: 13px;
+    font-weight: 400;
+    fill: var(--gray-12);
+}
+
+.model-diagram-svg .md-sub {
+    font-size: 12px;
+    font-weight: 400;
+    fill: var(--gray-11);
+}
+
+.model-diagram-svg .md-artifact-title {
+    font-size: 13px;
+    font-weight: 500;
+    fill: var(--accent-a11);
+}
+
+.model-diagram-svg .md-artifact-sub {
+    font-size: 12px;
+    font-weight: 400;
+    fill: var(--accent-a11);
+}
+
+.model-diagram-svg .md-arrow {
+    fill: none;
+    stroke: var(--diagram-line);
+    stroke-width: var(--diagram-line-width);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.model-diagram-svg .md-legend {
+    font-size: 12px;
+    font-weight: 400;
+    fill: var(--gray-11);
+    text-anchor: start;
+}
+
+/* Model chart: a chart exported from Plotly as an inline SVG by
+   charts/inline_svg.py. It fills the text column and scales with it, like the
+   model diagram. Its colours are the theme's variables, written in the SVG
+   itself, so it follows light and dark mode. */
+.page .model-chart {
+    margin: 1.5rem 0 2rem;
+}
+
+.model-chart-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 
 /* Links turn purple on hover. */
 a:hover, .nav-link:hover {
