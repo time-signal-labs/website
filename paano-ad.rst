@@ -1,10 +1,12 @@
 :layout: page
 
-.. Page of one algorithm, linked from the Algorithms page (algorithms.rst).
-   It has a facts table, a description with a diagram, the input format, and
-   the output format with sample charts. The facts table is a list-table with
-   the class "model-facts" and two columns (field, value). The classes are
-   styled in static/custom.css (see "Algorithm pages").
+.. Model card of one algorithm, linked from the Algorithms page
+   (algorithms.rst). Its sections are those of a model card, without
+   evaluation results: the model details (a facts table and a description
+   with a diagram), the intended use, the training, the input and output
+   formats with sample charts, and the limitations. The facts table is a
+   list-table with the class "model-facts" and two columns (field, value).
+   The classes are styled in static/custom.css (see "Algorithm pages").
 
 .. rst-class:: page-back
 
@@ -108,6 +110,26 @@ At inference time, the encoder maps each patch of the new data (which can now in
    </svg>
    </div>
 
+Intended use
+------------
+
+.. From "Intended use" in the README of the paano-ad repository.
+
+PaAno is designed for measurements that are recorded at regular intervals and repeat over time. Typical examples are sensor readings from industrial equipment and connected devices, and metrics collected from IT infrastructure, services and networks.
+The algorithm is not intended for event-level data, or for data recorded at irregular intervals.
+
+Model training
+--------------
+
+.. Summary of "Hyperparameters" and "Training" in the README of the paano-ad
+   repository.
+
+The algorithm does not include a trained model. A model is trained on your data with an Amazon SageMaker AI training job. The training data should contain only normal data (i.e. without anomalies) and include at least 100 patches.
+
+The training algorithm has four hyperparameters: ``patch_size``, ``batch_size``, ``learning_rate`` and ``iterations``. The patch size is the length of a patch in time steps, with a default of 96. It should span the shortest pattern that describes normal behavior, for example one full cycle of a periodic time series. The ranges and the defaults of the hyperparameters are listed in the `README <https://github.com/time-signal-labs/paano-ad#hyperparameters>`__ of the GitHub repository.
+
+A training job runs on one CPU or GPU instance. It outputs the model artifacts, which contain the trained encoder and the memory bank.
+
 Model input
 -----------
 
@@ -162,3 +184,16 @@ The dataset contains three time series, ``ts1``, ``ts2`` and ``ts3``, with five 
 
 .. raw:: html
    :file: figures/paano-multivariate-sample.svg
+
+Limitations
+-----------
+
+.. From "Hyperparameters", "Training", "Inference" and "Data format" in the
+   README of the paano-ad repository.
+
+- The scores are not thresholded. The threshold that separates normal time steps from anomalies has to be chosen for each dataset.
+- For a multivariate time series, the score does not indicate which variables are anomalous. To identify the anomalies in each time series separately, train one model on each of them as a univariate time series.
+- A trained model can only be used on new observations of the time series it was trained on, with the same ``id`` values.
+- The training data is assumed to be normal. Patterns that are present in the training data are not reported as anomalies in new data.
+- Data with missing values, gaps or irregular timestamps is rejected, so it has to be cleaned before training and inference.
+- Hyperparameter tuning jobs are not supported, and training runs on a single instance.
