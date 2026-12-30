@@ -4,8 +4,8 @@
 
 .. rst-class:: hero
 
-Anomaly detection algorithms *for time series data*
-====================================================
+Anomaly detection solutions *for time series data*
+===================================================
 
 .. rst-class:: hero-sub
 
