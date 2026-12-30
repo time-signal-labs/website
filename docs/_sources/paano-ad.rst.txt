@@ -156,11 +156,11 @@ Model output
 
 .. Summary of "Inference" in the README of the paano-ad repository.
 
-The algorithm returns CSV data with the columns ``time``, ``id``, ``value`` and ``score``. The first three columns come from the input, and ``score`` is the anomaly score.
+The algorithm returns CSV data with the columns ``time``, ``id``, ``value`` and ``score``. The first three columns come from the input, and ``score`` is the output anomaly score.
 
 For a univariate time series, each score refers to that time series. For a multivariate time series, each score refers to all the variables, so the rows with the same timestamp have the same score.
 
-The scores are returned as they are, without a threshold. The sample notebooks in the GitHub repository show how to calibrate a threshold on the scores of the training data.
+The scores are returned as they are, without any thresholding. The threshold can be calibrated based on the scores of a period of normal data that was not used for training, or tuned on labeled anomalies when these are available.
 
 The charts below illustrate the model outputs on univariate and multivariate time series. The data is synthetic, and the shaded areas are the anomalies injected in it. The `sample data <https://github.com/time-signal-labs/paano-ad/tree/main/sample_data>`__ and the `sample outputs <https://github.com/time-signal-labs/paano-ad/tree/main/sample_output>`__ are in the GitHub repository.
 
