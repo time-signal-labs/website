@@ -1,13 +1,5 @@
 :layout: page
 
-.. Model card of one algorithm, linked from the Algorithms page
-   (algorithms.rst). Its sections are those of a model card, without
-   evaluation results: the model details (a facts table and a description
-   with a diagram), the intended use, the training, the input and output
-   formats with sample charts, and the limitations. The facts table is a
-   list-table with the class "model-facts" and two columns (field, value).
-   The classes are styled in static/custom.css (see "Algorithm pages").
-
 .. rst-class:: page-back
 
 :doc:`Algorithms <algorithms>`
@@ -37,17 +29,10 @@ PaAno Time Series Anomaly Detection
 Model description
 -----------------
 
-.. Same text as "Model description" in the README of the paano-ad repository.
-
 PaAno detects anomalies by comparing short windows of the time series, called *patches*. Each patch is mapped to an embedding vector by a convolutional encoder.
 The encoder is trained on normal data (i.e. without anomalies). After the encoder has been trained, a representative set of the embeddings of the training data is stored in a *memory bank*.
 
 At inference time, the encoder maps each patch of the new data (which can now include anomalies) to its embedding. The cosine distance between each of these embeddings and its nearest embeddings in the memory bank is then used as an anomaly score: the higher the score at a given time step, the more it deviates from the normal pattern learned during training.
-
-.. Diagram: two rows that share one encoder, drawn as inline SVG so it uses
-   the theme's colours in light and dark mode. It has one layout at every
-   width: it scales with the page, so on phones the whole diagram shrinks to
-   fit. Styled in static/custom.css (see "Model diagram").
 
 .. raw:: html
 
@@ -113,16 +98,11 @@ At inference time, the encoder maps each patch of the new data (which can now in
 Intended use
 ------------
 
-.. From "Intended use" in the README of the paano-ad repository.
-
 PaAno is designed for measurements that are recorded at regular intervals and repeat over time. Typical examples are sensor readings from industrial equipment and connected devices, and metrics collected from IT infrastructure, services and networks.
 The algorithm is not intended for event-level data, or for data recorded at irregular intervals.
 
 Model training
 --------------
-
-.. Summary of "Hyperparameters" and "Training" in the README of the paano-ad
-   repository.
 
 The algorithm does not include a trained model. A model is trained on your data with an Amazon SageMaker AI training job. The training data should contain only normal observations (i.e. without anomalies) and include at least 100 patches.
 
@@ -132,8 +112,6 @@ A training job runs on one CPU or GPU instance. It outputs the model artifacts, 
 
 Model input
 -----------
-
-.. Summary of "Data format" in the README of the paano-ad repository.
 
 The algorithm accepts CSV data in long format with the columns ``time``, ``id`` and ``value``, where ``time`` is the timestamp of the observation, ``id`` is the identifier of the time series, and ``value`` is the measurement.
 
@@ -154,20 +132,13 @@ Training, batch transform and real-time inference use the same format. The suppo
 Model output
 ------------
 
-.. Summary of "Inference" in the README of the paano-ad repository.
-
 The algorithm returns CSV data with the columns ``time``, ``id``, ``value`` and ``score``. The first three columns come from the input, and ``score`` is the output anomaly score.
 
-For a univariate time series, each score refers to that time series. For a multivariate time series, each score refers to all the variables, so the rows with the same timestamp have the same score.
+In the univariate case, each score refers to the single time series in the dataset. In the multivariate case, each score refers to all the time series in the dataset. A separate model should be trained on each individual time series, treated as a univariate time series, when the time series are not related, or when the anomalies need to be identified separately in each of them.
 
 The scores are returned as they are, without any thresholding. The threshold can be calibrated based on the scores of a period of normal data that was not used for training, or tuned on labeled anomalies when these are available.
 
 The charts below illustrate the model outputs on univariate and multivariate time series. The data is synthetic, and the shaded areas are the anomalies injected in it. The `sample data <https://github.com/time-signal-labs/paano-ad/tree/main/sample_data>`__ and the `sample outputs <https://github.com/time-signal-labs/paano-ad/tree/main/sample_output>`__ are in the GitHub repository.
-
-.. The two charts are SVG fragments written by visualizations.py to the
-   figures folder (see inline_svg.py), and included here as they are. They
-   use the theme's colours, so they follow light and dark mode. Styled in
-   static/custom.css (see "Model chart").
 
 Univariate sample
 ~~~~~~~~~~~~~~~~~
@@ -188,12 +159,9 @@ The dataset contains three time series, ``ts1``, ``ts2`` and ``ts3``, with five 
 Limitations
 -----------
 
-.. From "Hyperparameters", "Training", "Inference" and "Data format" in the
-   README of the paano-ad repository.
-
-- The scores are not thresholded. The threshold that separates normal time steps from anomalies has to be chosen for each dataset.
-- For a multivariate time series, the score does not indicate which variables are anomalous. To identify the anomalies in each time series separately, train one model on each of them as a univariate time series.
-- A trained model can only be used on new observations of the time series it was trained on, with the same ``id`` values.
 - The training data is assumed to be normal. Patterns that are present in the training data are not reported as anomalies in new data.
-- Data with missing values, gaps or irregular timestamps is not accepted, and causes the training job or the inference request to fail.
-- Hyperparameter tuning jobs are not supported. Training runs on a single instance and, on a GPU instance, on a single GPU.
+- A model applies only to the time series it was trained on. It cannot be used to score other time series.
+- The model does not adapt after training. If the normal behavior of the time series changes, the new behavior is scored as anomalous until a new model is trained.
+- For a multivariate time series, the score does not indicate which variables are anomalous.
+- The score is a distance and not a probability. Its scale depends on the model, so a threshold chosen for one model does not apply to another.
+- This implementation has not been evaluated on public benchmarks; the results reported in the paper were obtained with the authors' implementation.

@@ -184,7 +184,7 @@ The algorithm is not intended for event-level data, or for data recorded at irre
 <section id="model-output">
 <h2>Model output<a class="headerlink" href="#model-output" title="Link to this heading">¶</a></h2>
 <p>The algorithm returns CSV data with the columns <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">value</span></code> and <code class="docutils literal notranslate"><span class="pre">score</span></code>. The first three columns come from the input, and <code class="docutils literal notranslate"><span class="pre">score</span></code> is the output anomaly score.</p>
-<p>For a univariate time series, each score refers to that time series. For a multivariate time series, each score refers to all the variables, so the rows with the same timestamp have the same score.</p>
+<p>In the univariate case, each score refers to the single time series in the dataset. In the multivariate case, each score refers to all the time series in the dataset. A separate model should be trained on each individual time series, treated as a univariate time series, when the time series are not related, or when the anomalies need to be identified separately in each of them.</p>
 <p>The scores are returned as they are, without any thresholding. The threshold can be calibrated based on the scores of a period of normal data that was not used for training, or tuned on labeled anomalies when these are available.</p>
 <p>The charts below illustrate the model outputs on univariate and multivariate time series. The data is synthetic, and the shaded areas are the anomalies injected in it. The <a class="reference external" href="https://github.com/time-signal-labs/paano-ad/tree/main/sample_data">sample data</a> and the <a class="reference external" href="https://github.com/time-signal-labs/paano-ad/tree/main/sample_output">sample outputs</a> are in the GitHub repository.</p>
 <section id="univariate-sample">
@@ -205,12 +205,12 @@ The algorithm is not intended for event-level data, or for data recorded at irre
 <section id="limitations">
 <h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>The scores are not thresholded. The threshold that separates normal time steps from anomalies has to be chosen for each dataset.</p></li>
-<li><p>For a multivariate time series, the score does not indicate which variables are anomalous. To identify the anomalies in each time series separately, train one model on each of them as a univariate time series.</p></li>
-<li><p>A trained model can only be used on new observations of the time series it was trained on, with the same <code class="docutils literal notranslate"><span class="pre">id</span></code> values.</p></li>
 <li><p>The training data is assumed to be normal. Patterns that are present in the training data are not reported as anomalies in new data.</p></li>
-<li><p>Data with missing values, gaps or irregular timestamps is not accepted, and causes the training job or the inference request to fail.</p></li>
-<li><p>Hyperparameter tuning jobs are not supported. Training runs on a single instance and, on a GPU instance, on a single GPU.</p></li>
+<li><p>A model applies only to the time series it was trained on. It cannot be used to score other time series.</p></li>
+<li><p>The model does not adapt after training. If the normal behavior of the time series changes, the new behavior is scored as anomalous until a new model is trained.</p></li>
+<li><p>For a multivariate time series, the score does not indicate which variables are anomalous.</p></li>
+<li><p>The score is a distance and not a probability. Its scale depends on the model, so a threshold chosen for one model does not apply to another.</p></li>
+<li><p>This implementation has not been evaluated on public benchmarks; the results reported in the paper were obtained with the authors’ implementation.</p></li>
 </ul>
 </section>
 </section>
