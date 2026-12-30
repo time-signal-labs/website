@@ -3,7 +3,7 @@
 Get started
 ===========
 
-When you subscribe to an algorithm on AWS Marketplace, you get its Amazon Resource Name (ARN). With this ARN, you create an estimator using the SageMaker Python SDK. The code below uses version 2 of the SDK.
+When you subscribe to an algorithm in AWS Marketplace, you get its Amazon Resource Name (ARN). With this ARN, you create an estimator using the SageMaker Python SDK. The code below uses version 2 of the SDK.
 
 .. code-block:: python
 

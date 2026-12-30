@@ -248,11 +248,16 @@ body > .sy-page {
     margin: 0.5rem 0;
 }
 
+/* Links in the text: the heading colour, with an underline in the accent
+   colour, as in the list of algorithms */
 .page a:not(.headerlink) {
     color: var(--page-heading);
     font-weight: 500;
     text-decoration: underline;
+    text-decoration-color: var(--accent-9);
     text-underline-offset: 0.2em;
+    /* No second line from the theme's own link style */
+    border-bottom: 0;
 }
 
 .page a:not(.headerlink):hover {
@@ -1816,15 +1821,15 @@ article.yue section.home-section > .home-flow {
     }
 }
 
-/* Links in a section's text (the support email): the heading colour,
-   underlined, turning purple on hover */
+/* Links in a section's text (the support email): the heading colour, with
+   an underline in the accent colour, turning purple on hover */
 article.yue section.home-section > p.home-section-text a {
     /* No second line from the theme's own link style */
     border-bottom: 0;
     color: var(--gray-12);
-    font-weight: 400;
+    font-weight: 500;
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-color: var(--accent-9);
     text-underline-offset: 0.2em;
 }
 

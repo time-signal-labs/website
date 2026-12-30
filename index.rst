@@ -9,7 +9,7 @@ Anomaly detection solutions *for time series data*
 
 .. rst-class:: hero-sub
 
-Available on AWS Marketplace for Amazon SageMaker AI
+Available in AWS Marketplace for Amazon SageMaker AI
 
 .. raw:: html
 
@@ -77,7 +77,7 @@ How it works
    <ol class="home-steps">
      <li><span class="home-step-number" aria-hidden="true">01</span><h3>Subscribe to an algorithm</h3>
          <p>
-         Subscribe to an algorithm on AWS Marketplace.
+         Subscribe to an algorithm in AWS Marketplace.
       </p>
      </li>
      <li><span class="home-step-number" aria-hidden="true">02</span><h3>Train a model</h3>
@@ -355,3 +355,4 @@ For technical support, contact `support@timesignallabs.com <mailto:support@times
 
     algorithms
     get-started
+    about
