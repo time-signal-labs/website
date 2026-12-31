@@ -104,9 +104,9 @@ The algorithm is not intended for event-level data, or for data recorded at irre
 Model training
 --------------
 
-The algorithm does not include a trained model. A model is trained on your data with an Amazon SageMaker AI training job. The training data should contain only normal observations (i.e. without anomalies) and include at least 100 patches.
+The algorithm does not include a trained model. A model is trained on your data with an Amazon SageMaker AI training job. The training data should contain only normal observations (i.e. without anomalies).
 
-The training algorithm has four hyperparameters: ``patch_size``, ``batch_size``, ``learning_rate`` and ``iterations``. The patch size is the length of a patch in time steps, with a default of 96. It should span the shortest pattern that describes normal behavior, for example one full cycle of a periodic time series. The ranges and the defaults of the hyperparameters are listed in the `README <https://github.com/time-signal-labs/paano-ad#hyperparameters>`__ of the GitHub repository.
+The training algorithm has four hyperparameters: ``patch_size``, ``batch_size``, ``learning_rate`` and ``iterations``. The patch size is the length of a patch in time steps. It should span the shortest pattern that describes normal behavior, for example one full cycle of a periodic time series. The ranges and the defaults of the hyperparameters are listed in the `README <https://github.com/time-signal-labs/paano-ad#hyperparameters>`__ of the GitHub repository.
 
 A training job runs on one CPU or GPU instance. It outputs the model artifacts, which contain the trained encoder and the memory bank.
 
@@ -127,7 +127,10 @@ If the ``id`` column contains a single value, the data is a univariate time seri
 
 The timestamps must be equally spaced, without gaps or duplicates. In a multivariate time series, all the variables must have the same timestamps. The values must be finite numbers, and missing values are not accepted.
 
-Training, batch transform and real-time inference use the same format. The supported timestamp formats and the validation rules are described in the `README <https://github.com/time-signal-labs/paano-ad#data-format>`__ of the GitHub repository.
+Training, batch transform and real-time inference use the same data format.
+Training requires at least 100 patches, and inference requires at least one patch.
+
+The supported timestamp formats and the data validation rules are described in the `README <https://github.com/time-signal-labs/paano-ad#data-format>`__ of the GitHub repository.
 
 Model output
 ------------
