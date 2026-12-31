@@ -99,7 +99,7 @@ Algorithms and training
 
 .. rst-class:: home-section-text
 
-The algorithms implement anomaly detection methods from published research.
+The algorithms implement machine learning methods for time series anomaly detection from published research.
 They are distributed as Amazon SageMaker AI algorithms, with prebuilt Docker images for training and inference.
 
 .. Diagram: what an algorithm is made of, as a flow. Two rows (training and
