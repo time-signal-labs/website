@@ -1,6 +1,7 @@
-{#- Browser tab titles: "Time Signal Labs" always comes first.
+{#- Browser tab titles.
     Homepage: "Time Signal Labs | <heading>" (home_title, built in conf.py from
-    the heading in index.rst). Other pages: "Time Signal Labs | <page title>".
+    the heading in index.rst). Other pages: "<page title> | Time Signal Labs",
+    so that the page title stays visible in a narrow tab.
     Everything else comes from the theme's own base template. -#}
 {%- extends "!base.html" -%}
 
@@ -8,7 +9,7 @@
   {%- if pagename == root_doc and home_title -%}
     <title>{{ home_title|e }}</title>
   {%- elif title -%}
-    <title>{{ project|e }} | {{ title|striptags|e }}</title>
+    <title>{{ title|striptags|e }} | {{ project|e }}</title>
   {%- else -%}
     <title>{{ project|e }}</title>
   {%- endif -%}

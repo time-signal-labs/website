@@ -73,7 +73,7 @@ def _wrap_hero_top(app, pagename, templatename, context, doctree):
 
     # Browser tab title and title meta tags: "Time Signal Labs | <heading>",
     # using the heading written in index.rst. templates/base.html writes the
-    # tab title; other pages show "Time Signal Labs | <page title>".
+    # tab title; other pages show "<page title> | Time Signal Labs".
     heading = re.sub(r'<[^>]+>', '', context.get('title') or '').strip()
     if heading:
         context['home_title'] = f'{project} | {heading}'

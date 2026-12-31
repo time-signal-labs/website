@@ -2,7 +2,7 @@
 
 .. rst-class:: page-back
 
-:doc:`Algorithms <algorithms>`
+:doc:`Algorithms </algorithms>`
 
 PaAno Time Series Anomaly Detection
 ===================================
@@ -146,7 +146,7 @@ Univariate sample
 The dataset contains one time series, ``ts1``, with six injected anomalies.
 
 .. raw:: html
-   :file: figures/paano-univariate-sample.svg
+   :file: ../figures/paano-univariate-sample.svg
 
 Multivariate sample
 ~~~~~~~~~~~~~~~~~~~
@@ -154,7 +154,7 @@ Multivariate sample
 The dataset contains three time series, ``ts1``, ``ts2`` and ``ts3``, with five injected anomalies. Three of the anomalies affect all the time series, and the other two affect one or two of them: the shape change is in ``ts3`` only, and the phase lag is in ``ts1`` only.
 
 .. raw:: html
-   :file: figures/paano-multivariate-sample.svg
+   :file: ../figures/paano-multivariate-sample.svg
 
 Limitations
 -----------
