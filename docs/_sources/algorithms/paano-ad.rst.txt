@@ -18,12 +18,8 @@ PaAno Time Series Anomaly Detection
      - Univariate and multivariate time series
    * - Approach
      - Representation learning
-
-       Compares the embeddings of time series subsequences with those learned from normal data during training.
    * - Training
      - Semi-supervised
-
-       Trained on normal data, without anomaly labels
    * - Framework
      - PyTorch 2.6
    * - Links
