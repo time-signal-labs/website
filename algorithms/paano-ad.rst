@@ -108,3 +108,8 @@ Limitations
 - A model applies only to the time series it was trained on. It cannot be used to score other time series.
 - The model does not adapt after training. If the normal behavior of the time series changes, the new behavior is scored as anomalous until a new model is trained.
 - For a multivariate time series, the score does not indicate which variables are anomalous.
+
+References
+-----------
+
+- J. Park and S. Kang, "PaAno: Patch-based representation learning for time-series anomaly detection," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2026. `arXiv:2602.01359 <https://doi.org/10.48550/arXiv.2602.01359>`__.
