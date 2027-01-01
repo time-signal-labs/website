@@ -14,8 +14,6 @@ PaAno Time Series Anomaly Detection
 
    * - Method
      - PaAno `(Park and Kang, ICLR 2026) <https://arxiv.org/abs/2602.01359>`__
-   * - Task
-     - Time series anomaly detection
    * - Data
      - Univariate and multivariate time series
    * - Approach
