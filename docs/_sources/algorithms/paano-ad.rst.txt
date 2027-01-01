@@ -13,7 +13,7 @@ PaAno Time Series Anomaly Detection
    :widths: 30 70
 
    * - Method
-     - PaAno `(Park and Kang, ICLR 2026) <https://arxiv.org/abs/2602.01359>`__
+     - PaAno (`Park and Kang, ICLR 2026 <https://doi.org/10.48550/arXiv.2602.01359>`__)
    * - Data
      - Univariate and multivariate time series
    * - Approach
@@ -100,14 +100,6 @@ The dataset contains three time series, ``ts1``, ``ts2`` and ``ts3``, with five 
 
 .. raw:: html
    :file: ../figures/paano-multivariate-sample.svg
-
-Limitations
------------
-
-- The training data is assumed to be normal. Patterns that are present in the training data are not reported as anomalies in new data.
-- A model applies only to the time series it was trained on. It cannot be used to score other time series.
-- The model does not adapt after training. If the normal behavior of the time series changes, the new behavior is scored as anomalous until a new model is trained.
-- For a multivariate time series, the score does not indicate which variables are anomalous.
 
 References
 -----------
