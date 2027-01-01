@@ -101,6 +101,19 @@ The dataset contains three time series, ``ts1``, ``ts2`` and ``ts3``, with five 
 .. raw:: html
    :file: ../figures/paano-multivariate-sample.svg
 
+Key considerations
+------------------
+
+- The model does not forecast from a context window, so an anomaly does not distort the predictions of subsequent time steps, as can happen
+  with forecasting-based methods. However, since the score of a time step is averaged over all the patches that contain it, an anomaly raises
+  the scores of neighboring time steps.
+
+- The model does not reconstruct the input; instead, it compares each patch with normal patches seen during training. It therefore avoids the failure mode of reconstruction-based methods, where a model that generalizes too well also reconstructs the anomalies, which then receive a low score and go undetected.
+
+- Each patch is normalized to zero mean and unit variance before encoding, so level and amplitude changes that preserve the shape of the pattern within a patch can go undetected.
+
+- The encoder and memory bank remain fixed after training, so normal behavior that is not represented in the training data will be scored as anomalous until the model is retrained.
+
 References
 -----------
 
