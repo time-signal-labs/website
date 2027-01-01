@@ -166,5 +166,3 @@ Limitations
 - A model applies only to the time series it was trained on. It cannot be used to score other time series.
 - The model does not adapt after training. If the normal behavior of the time series changes, the new behavior is scored as anomalous until a new model is trained.
 - For a multivariate time series, the score does not indicate which variables are anomalous.
-- The score is a distance and not a probability. Its scale depends on the model, so a threshold chosen for one model does not apply to another.
-- This implementation has not been evaluated on public benchmarks; the results reported in the paper were obtained with the authors' implementation.
