@@ -104,4 +104,4 @@ The dataset contains three time series, ``ts1``, ``ts2`` and ``ts3``, with five 
 References
 -----------
 
-- J. Park and S. Kang, "PaAno: Patch-based representation learning for time-series anomaly detection," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2026. `arXiv:2602.01359 <https://doi.org/10.48550/arXiv.2602.01359>`__.
+- J\. Park and S. Kang, "PaAno: Patch-based representation learning for time-series anomaly detection," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2026. `arXiv:2602.01359 <https://doi.org/10.48550/arXiv.2602.01359>`__.
