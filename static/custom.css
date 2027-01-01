@@ -515,6 +515,14 @@ body > .sy-page {
     color: inherit;
 }
 
+/* A note under a value (a second paragraph in the cell): smaller and in
+   secondary grey, as the sentence under a name in the list of algorithms */
+.yue table.model-facts td > p + p {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--gray-11);
+}
+
 /* Phones: the field column is as wide as its longest name, so names such as
    "Framework" stay on one line */
 @media (max-width: 640px) {

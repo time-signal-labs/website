@@ -18,8 +18,14 @@ PaAno Time Series Anomaly Detection
      - Time series anomaly detection
    * - Data
      - Univariate and multivariate time series
+   * - Approach
+     - Representation learning
+
+       Compares the embeddings of time series subsequences with those learned from normal data during training.
    * - Training
-     - Semi-supervised (trained on normal data, without anomaly labels)
+     - Semi-supervised
+
+       Trained on normal data, without anomaly labels
    * - Framework
      - PyTorch 2.6
    * - Links
@@ -35,65 +41,7 @@ The encoder is trained on normal data (i.e. without anomalies). After the encode
 At inference time, the encoder maps each patch of the new data (which can now include anomalies) to its embedding. The cosine distance between each of these embeddings and its nearest embeddings in the memory bank is then used as an anomaly score: the higher the score at a given time step, the more it deviates from the normal pattern learned during training.
 
 .. raw:: html
-
-   <div class="model-diagram">
-   <svg class="model-diagram-svg" viewBox="24 12 636 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PaAno training and inference. Two rows share one encoder. In training, normal data is split into patches and encoded into normal embeddings, which are stored in the memory bank. In inference, new data is split into patches and encoded into new embeddings. The anomaly score is the cosine distance between the new embeddings and the normal embeddings. The encoder and the memory bank are produced by training and saved in the model artifacts.">
-     <!-- Training row -->
-     <text class="md-caption" x="24" y="24">TRAINING</text>
-
-     <rect class="md-item" x="24" y="38" width="96" height="56" rx="8"/>
-     <text class="md-title" x="72" y="57">Normal data</text>
-     <text class="md-sub" x="72" y="76">No anomalies</text>
-
-     <path class="md-arrow" d="M126 66 H141 M136.5 61.5 L141 66 L136.5 70.5"/>
-
-     <rect class="md-item" x="148" y="38" width="76" height="56" rx="8"/>
-     <text class="md-title" x="186" y="66">Patches</text>
-
-     <path class="md-arrow" d="M230 66 H245 M240.5 61.5 L245 66 L240.5 70.5"/>
-
-     <!-- Encoder: shared by the two rows -->
-     <rect class="md-artifact" x="252.5" y="38.5" width="79" height="175" rx="8"/>
-     <text class="md-artifact-title" x="292" y="117">Encoder</text>
-     <text class="md-artifact-sub" x="292" y="136">1D CNN</text>
-
-     <path class="md-arrow" d="M338 66 H353 M348.5 61.5 L353 66 L348.5 70.5"/>
-
-     <rect class="md-artifact" x="360.5" y="38.5" width="149" height="55" rx="8"/>
-     <text class="md-artifact-title" x="435" y="57">Normal embeddings</text>
-     <text class="md-artifact-sub" x="435" y="76">Memory bank</text>
-
-     <!-- Inference row -->
-     <text class="md-caption" x="24" y="144">INFERENCE</text>
-
-     <rect class="md-item" x="24" y="158" width="96" height="56" rx="8"/>
-     <text class="md-title" x="72" y="177">New data</text>
-     <text class="md-sub" x="72" y="196">To be scored</text>
-
-     <path class="md-arrow" d="M126 186 H141 M136.5 181.5 L141 186 L136.5 190.5"/>
-
-     <rect class="md-item" x="148" y="158" width="76" height="56" rx="8"/>
-     <text class="md-title" x="186" y="186">Patches</text>
-
-     <path class="md-arrow" d="M230 186 H245 M240.5 181.5 L245 186 L240.5 190.5"/>
-     <path class="md-arrow" d="M338 186 H353 M348.5 181.5 L353 186 L348.5 190.5"/>
-
-     <rect class="md-item" x="360" y="158" width="150" height="56" rx="8"/>
-     <text class="md-title" x="435" y="186">New embeddings</text>
-
-     <!-- Both sets of embeddings go into the anomaly score -->
-     <path class="md-arrow" d="M516 66 H589 Q595 66 595 72 V91 M590.5 86.5 L595 91 L599.5 86.5"/>
-     <path class="md-arrow" d="M516 186 H589 Q595 186 595 180 V161 M590.5 165.5 L595 161 L599.5 165.5"/>
-
-     <rect class="md-item" x="530" y="98" width="130" height="56" rx="8"/>
-     <text class="md-title" x="595" y="117">Anomaly score</text>
-     <text class="md-sub" x="595" y="136">Cosine distance</text>
-
-     <!-- Legend -->
-     <rect class="md-artifact" x="24.5" y="236.5" width="13" height="13" rx="3"/>
-     <text class="md-legend" x="46" y="243">Produced by training and saved in the model artifacts</text>
-   </svg>
-   </div>
+   :file: ../figures/paano-diagram.svg
 
 Intended use
 ------------

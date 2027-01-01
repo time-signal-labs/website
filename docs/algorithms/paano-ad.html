@@ -9,7 +9,7 @@
   </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
     <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=44020203" />
     <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=59d34cfb" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fc7c6716" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -82,13 +82,20 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-odd"><th class="stub"><p>Data</p></th>
 <td><p>Univariate and multivariate time series</p></td>
 </tr>
-<tr class="row-even"><th class="stub"><p>Training</p></th>
-<td><p>Semi-supervised (trained on normal data, without anomaly labels)</p></td>
+<tr class="row-even"><th class="stub"><p>Approach</p></th>
+<td><p>Representation learning</p>
+<p>Compares the embeddings of time series subsequences with those learned from normal data during training.</p>
+</td>
 </tr>
-<tr class="row-odd"><th class="stub"><p>Framework</p></th>
+<tr class="row-odd"><th class="stub"><p>Training</p></th>
+<td><p>Semi-supervised</p>
+<p>Trained on normal data, without anomaly labels</p>
+</td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Framework</p></th>
 <td><p>PyTorch 2.6</p></td>
 </tr>
-<tr class="row-even"><th class="stub"><p>Links</p></th>
+<tr class="row-odd"><th class="stub"><p>Links</p></th>
 <td><p><a class="reference external" href="https://aws.amazon.com/marketplace/pp/prodview-krkvp7lkcxcya">AWS Marketplace</a>,
 <a class="reference external" href="https://github.com/time-signal-labs/paano-ad">GitHub</a></p></td>
 </tr>
@@ -157,7 +164,8 @@ The encoder is trained on normal data (i.e. without anomalies). After the encode
   <rect class="md-artifact" x="24.5" y="236.5" width="13" height="13" rx="3"/>
   <text class="md-legend" x="46" y="243">Produced by training and saved in the model artifacts</text>
 </svg>
-</div></section>
+</div>
+</section>
 <section id="intended-use">
 <h2>Intended use<a class="headerlink" href="#intended-use" title="Link to this heading">¶</a></h2>
 <p>PaAno is designed for measurements that are recorded at regular intervals and repeat over time. Typical examples are sensor readings from industrial equipment and connected devices, and metrics collected from IT infrastructure, services and networks.
