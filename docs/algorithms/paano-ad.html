@@ -210,7 +210,7 @@ Training requires at least 100 patches, and inference requires at least one patc
 <section id="key-considerations">
 <h2>Key considerations<a class="headerlink" href="#key-considerations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Differently from forecasting-based methods, the model does not forecast from a context window, so an anomaly does not distort the predictions of subsequent time steps, which can then be incorrectly flagged as anomalous.</p></li>
+<li><p>Unlike forecasting-based methods, the model does not forecast from a context window, so an anomaly cannot distort the predictions of the subsequent time steps and cause them to be incorrectly flagged as anomalous.</p></li>
 <li><p>The model does not reconstruct the input, and therefore avoids the failure mode of reconstruction-based methods, where a model that generalizes too well also reconstructs the anomalies, which then receive a low score and go undetected.</p></li>
 <li><p>Each patch is normalized to zero mean and unit variance before encoding, so level and amplitude changes that preserve the shape of the pattern within a patch can go undetected.</p></li>
 <li><p>The encoder and memory bank remain fixed after training, so normal behavior that is not represented in the training data will be scored as anomalous until the model is retrained.</p></li>
