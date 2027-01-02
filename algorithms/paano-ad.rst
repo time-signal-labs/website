@@ -104,9 +104,9 @@ The dataset contains three time series, ``ts1``, ``ts2`` and ``ts3``, with five 
 Key considerations
 ------------------
 
-- The model does not forecast from a context window, so an anomaly does not distort the predictions of subsequent time steps. In forecasting-based methods, an anomaly in the context window degrades the predictions of the time steps that follow it, which can then be incorrectly flagged as anomalous.
+- Differently from forecasting-based methods, the model does not forecast from a context window, so an anomaly does not distort the predictions of subsequent time steps, which can then be incorrectly flagged as anomalous.
 
-- The model does not reconstruct the input; instead, it compares each patch with normal patches seen during training. It therefore avoids the failure mode of reconstruction-based methods, where a model that generalizes too well also reconstructs the anomalies, which then receive a low score and go undetected.
+- The model does not reconstruct the input, and therefore avoids the failure mode of reconstruction-based methods, where a model that generalizes too well also reconstructs the anomalies, which then receive a low score and go undetected.
 
 - Each patch is normalized to zero mean and unit variance before encoding, so level and amplitude changes that preserve the shape of the pattern within a patch can go undetected.
 
